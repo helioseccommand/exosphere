@@ -1,6 +1,3 @@
-/* Entry surfaces, lime-ground hero bands, loading screens, and one-shot transition curtains. */
-
-/* ---- Shared lime-ground ink inversion ---- */
 .exo-hero-lime,
 .exo-loading-screen[data-tone="lime"],
 .exo-transition-curtain[data-tone="lime"] {
@@ -35,7 +32,6 @@
   outline-color: #131316;
 }
 
-/* Inverted buttons and chips on lime ground */
 .exo-hero-lime [data-kit="button"]:is([data-variant="primary"], [data-variant="accent"]),
 .exo-loading-screen[data-tone="lime"] [data-kit="button"]:is([data-variant="primary"], [data-variant="accent"]) {
   background: #131316;
@@ -65,7 +61,6 @@
   color: #131316;
 }
 
-/* ---- Lime-ground hero / entry surface ---- */
 .exo-hero-lime {
   position: relative;
   isolation: isolate;
@@ -166,7 +161,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* ---- Loading screen ---- */
 .exo-loading-screen {
   position: fixed;
   inset: 0;
@@ -259,7 +253,7 @@
   color: var(--ink-quiet);
 }
 
-/* ---- One-shot transition curtain (never infinite) ---- */
+/* One-shot curtain animations only; never infinite. */
 .exo-transition-curtain {
   position: fixed;
   inset: 0;

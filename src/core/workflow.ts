@@ -1,5 +1,3 @@
-/** Canonical workflow canvas node kinds, two-letter codes, shelves, and geometry. */
-
 export const NODE_KIND_ORDER = [
   "trigger",
   "agent",

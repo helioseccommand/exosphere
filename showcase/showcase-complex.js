@@ -10,7 +10,6 @@
   };
   const seqColor = (r) => (r <= 0.1 ? "var(--seq-1)" : r <= 0.4 ? "var(--seq-2)" : r <= 0.72 ? "var(--seq-3)" : "var(--seq-4)");
 
-  // ---- 1. AttackPathMap (interactive path switcher) ----
   const apRoot = document.getElementById("attack-path-demo");
   if (apRoot) {
     const paths = [
@@ -74,7 +73,6 @@
     renderAP();
   }
 
-  // ---- 2. ProcessTree (interactive selection) ----
   const ptRoot = document.getElementById("process-tree-demo");
   if (ptRoot) {
     const flat = [
@@ -118,7 +116,6 @@
     renderPT();
   }
 
-  // ---- 3. WorkflowMap (interactive node selection) ----
   const wfRoot = document.getElementById("workflow-map-demo");
   if (wfRoot) {
     const nodes = [
@@ -175,7 +172,6 @@
     renderWF();
   }
 
-  // ---- 4. WorldMap (4 modes from real Natural Earth 1:110m geometry) ----
   function project(lon, lat) {
     const D = Math.PI / 180, l = lon * D, p = lat * D, p2 = p * p, p4 = p2 * p2;
     const x = l * (0.8707 - 0.131979 * p2 + p4 * (-0.013791 + p4 * (0.003971 * p2 - 0.001529 * p4)));
@@ -234,7 +230,6 @@
     })
     .catch(() => {});
 
-  // ---- 5. Interactive Incident Replay Kit ----
   const rpRange = document.getElementById("rp-range");
   if (rpRange) {
     const START = 0, END = 100;
@@ -272,7 +267,6 @@
       const reached = [18, 36, 58, 88].filter((x) => x <= t).length;
       document.getElementById("rp-blast-count").textContent = reached + " of 4";
       document.querySelectorAll("#rp-blast-rings [data-viz-role='ring']").forEach((r, i) => r.setAttribute("data-state", i < reached ? "reached" : "rest"));
-      // Chain
       const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
       const latest = Math.max(...nodes.filter((n) => n.at !== null && n.at <= t).map((n) => n.at), -1);
       const svg = el("svg", { viewBox: "0 0 920 270", width: "100%", height: 270 });
@@ -295,17 +289,14 @@
         svg.append(g);
       });
       const ch = document.getElementById("rp-chain"); ch.innerHTML = ""; ch.append(svg);
-      // Stream
       const stEl = document.getElementById("rp-stream");
       const vis = stream.filter((s) => s[0] <= t);
       stEl.innerHTML = vis.map((s, i) => '<div data-viz-role="row" class="exo-stream-row"' + (i === vis.length - 1 ? ' data-state="current"' : "") + '><span class="exo-stream-t">' + s[1] + '</span><span class="exo-stream-cmd">' + s[2] + "</span>" + (s[3] ? '<span class="exo-stream-count">x' + s[3] + "</span>" : "") + "</div>").join("");
-      // Gantt
       const gEl = document.getElementById("rp-gantt");
       gEl.innerHTML = phases.map(([lbl, a, b]) => {
         const st = t < a ? "future" : t <= b ? "active" : "past";
         return '<div class="exo-gantt-row"><span class="exo-gantt-label">' + lbl + '</span><div data-viz-role="track" class="exo-gantt-track">' + (st !== "future" ? '<div data-viz-role="span" data-state="' + st + '" class="exo-gantt-span" style="left:' + a + "%;width:" + Math.max(2, b - a) + '%"></div>' : "") + '<div data-viz-role="playhead" class="exo-gantt-playhead" style="left:' + t + '%"></div></div></div>';
       }).join("");
-      // Volume bars
       const vEl = document.getElementById("rp-vol");
       vEl.innerHTML = "";
       vol.forEach(([lbl, val, at]) => {
@@ -329,7 +320,6 @@
     renderReplay();
   }
 
-  // ---- 6. Investigation Lineage (CaseGraph) ----
   const cgRoot = document.getElementById("case-graph-demo");
   if (cgRoot) {
     const commits = [
@@ -364,7 +354,6 @@
     });
   }
 
-  // ---- 7. Density table toggle ----
   const densSeg = document.getElementById("density-seg");
   const densTbl = document.getElementById("density-table");
   if (densSeg && densTbl) {
@@ -376,7 +365,6 @@
     });
   }
 
-  // ---- 8. Atmosphere: responsive 1:1 pixel AmbientTelemetry ----
   const atmoHost = document.getElementById("ambient-telemetry-demo");
   const atmoBtn = document.getElementById("atmo-toggle");
   if (atmoHost) {
@@ -442,7 +430,6 @@
     renderAtmo();
   }
 
-  // ---- 9. Interactive Supermenu + Account Panel ----
   const smHost = document.getElementById("supermenu-demo");
   const smSeg = document.getElementById("sm-mode-seg");
   const smNote = document.getElementById("sm-status-note");
@@ -645,7 +632,6 @@
     });
   }
 
-  // ---- 10. Transition curtain & loading screen previews ----
   const overlayRoot = document.getElementById("overlay-root");
   function playCurtain(tone) {
     if (!overlayRoot) return;

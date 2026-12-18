@@ -11,7 +11,7 @@ const check = (cond, msg) => {
   if (!cond) failures.push(msg);
 };
 
-// ---- Colour math (WCAG 2.x + Machado 2009 CVD + CIEDE2000) ----
+// WCAG 2.x contrast, Machado 2009 CVD matrices, and CIEDE2000.
 const parseHex = (value) => {
   const clean = value.replace("#", "");
   return [0, 2, 4].map((i) => parseInt(clean.slice(i, i + 2), 16));
@@ -106,7 +106,6 @@ const minSeparation = (inks) => {
   return least;
 };
 
-// ---- 1. Token symmetry, monotonicity, contrast, CVD ----
 const tokens = JSON.parse(read("tokens/tokens.json"));
 check(tokens.shared.geometry["--radius"] === "0px", "shared.geometry.--radius must be 0px");
 
@@ -174,7 +173,6 @@ for (const [name, map] of [
     check(ratio >= 4.5, `${name}: ${fgName} on ${bgName} contrast ${ratio.toFixed(2)} < 4.5`);
   }
 
-  // CVD separation
   const signalInks = ["--signal-red", "--signal-amber", "--signal-nominal", "--ink-primary", "--data-gray"].map((t) => resolveHex(map, t));
   const sevInks = ["--machine-sev-critical", "--machine-sev-high", "--machine-sev-medium", "--machine-sev-low", "--data-gray"].map((t) =>
     resolveHex(map, t),
@@ -195,7 +193,6 @@ for (const [name, map] of [
   }
 }
 
-// ---- 2. Zero-radius lock, no remote fonts, font integrity ----
 const cssDirs = ["css", "tokens", "fonts", "showcase"];
 for (const dir of cssDirs) {
   for (const file of readdirSync(resolve(ROOT, dir)).filter((f) => f.endsWith(".css"))) {
@@ -214,7 +211,6 @@ for (const m of fontsCss.matchAll(/url\("\.\/woff2\/([^"]+)"\)/g)) {
   check(existsSync(resolve(ROOT, "fonts/woff2", m[1])), `fonts/fonts.css references missing file woff2/${m[1]}`);
 }
 
-// ---- 3. Brand SVG assets ----
 for (const rel of [
   "assets/icons/icon-exosphere.svg",
   "assets/icons/icon-exosphere-light.svg",
@@ -227,7 +223,6 @@ for (const rel of [
   check(existsSync(resolve(ROOT, rel)) && read(rel).includes("<svg"), `${rel}: missing or invalid SVG`);
 }
 
-// ---- 4. Infinite animation budget & reduced motion ----
 const splitTopLevel = (str) => {
   const parts = [];
   let depth = 0;
@@ -259,7 +254,6 @@ for (const file of readdirSync(resolve(ROOT, "css")).filter((f) => f.endsWith(".
 }
 check(read("css/reset.css").includes("prefers-reduced-motion: reduce"), "css/reset.css missing prefers-reduced-motion: reduce");
 
-// ---- 5. Paper CSS scoping & export parity ----
 const paperCss = read("css/paper.css").replace(/\/\*[\s\S]*?\*\//g, "");
 for (const m of paperCss.matchAll(/(?:^|\})\s*([^{}@]+?)\s*\{/g)) {
   const sel = m[1].trim();
@@ -272,7 +266,6 @@ for (const [tok, hex] of Object.entries(tokens.paper)) {
   check(mapTs.toLowerCase().includes(hex.toLowerCase()), `src/core/map.ts EXPORT_PALETTE missing ${hex}`);
 }
 
-// ---- 6. Kit hooks in css/elements.css ----
 const elementsCss = read("css/elements.css");
 const hooksMatch = mapTs.match(/export const KIT_HOOKS = \[([\s\S]*?)\] as const;/);
 const hooks = hooksMatch ? [...hooksMatch[1].matchAll(/"([a-z-]+)"/g)].map((m) => m[1]) : [];
@@ -281,7 +274,6 @@ for (const hook of hooks) {
   check(elementsCss.includes(`[data-kit="${hook}"]`), `css/elements.css missing rule for data-kit="${hook}"`);
 }
 
-// ---- 7. Glyph bitmap integrity ----
 function checkGlyphMap(rel, src, allowedChars, minCount) {
   const entries = [...src.matchAll(/(?:"([a-zA-Z0-9_-]+)"|([A-Za-z0-9_]+))\s*:\s*\[([^\]]+)\]/g)]
     .map((m) => [m[1] || m[2], [...m[3].matchAll(/"([^"]+)"/g)].map((r) => r[1])])
@@ -308,7 +300,6 @@ checkGlyphMap("src/icons/shellGlyphs.ts", read("src/icons/shellGlyphs.ts"), "01"
 const domainSrc = read("src/icons/domainGlyphs.ts");
 checkGlyphMap("src/icons/domainGlyphs.ts", domainSrc.split("export const STATE_BADGES")[0], "012", 26);
 
-// ---- 8. Summary ----
 if (failures.length > 0) {
   console.error(`exosphere conformance FAILED (${failures.length}):`);
   for (const f of failures) console.error(`  - ${f}`);

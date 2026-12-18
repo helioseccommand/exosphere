@@ -78,7 +78,6 @@
     resizeTimer = setTimeout(paintField, 150);
   });
 
-  // Theme, palette, and field controls
   const themeBtn = document.getElementById("toggle-theme");
   const fieldBtn = document.getElementById("toggle-field");
   const paletteSel = document.getElementById("palette-select");
@@ -109,7 +108,6 @@
     refreshSwatchValues();
   });
 
-  // Token swatches
   const TOKEN_GROUPS = [
     ["Tonal steps & surfaces", ["--exo-well", "--exo-ground", "--exo-card", "--exo-lift", "--surface-void", "--surface-input", "--surface-panel", "--surface-raised", "--exo-block", "--exo-menu"]],
     ["Inks, rules & accent", ["--ink-primary", "--ink-secondary", "--ink-quiet", "--ink-disabled", "--hairline", "--hairline-strong", "--exo-lime", "--exo-lime-ink"]],
@@ -155,7 +153,6 @@
     });
   }
 
-  // Panel tones
   const TONES = ["amber", "plum", "moss", "sky", "sand", "red", "block"];
   const toneGrid = document.getElementById("tone-grid");
   TONES.forEach((tone) => {
@@ -171,9 +168,7 @@
     toneGrid.append(sec);
   });
 
-  // Heatmap specimen (rendered by showcase-charts.js)
 
-  // Interactive tabs, segmented, toggle
   document.getElementById("demo-tabs").addEventListener("click", (e) => {
     const btn = e.target.closest("button");
     if (!btn) return;
@@ -189,14 +184,12 @@
     e.currentTarget.setAttribute("aria-checked", String(!on));
   });
 
-  // Interactive queue cards
   document.querySelectorAll(".exo-queue-card").forEach((card) => {
     card.addEventListener("click", () => {
       document.querySelectorAll(".exo-queue-card").forEach((c) => c.setAttribute("aria-pressed", String(c === card)));
     });
   });
 
-  // Toasts
   const toastRack = document.getElementById("toast-rack");
   function showToast(state, msg, kind) {
     const el = document.createElement("div");
@@ -215,7 +208,6 @@
   document.getElementById("open-toast-agent").addEventListener("click", () => showToast("Agent", "Approval requested for run-8821.", "agent"));
   document.getElementById("open-toast-fail").addEventListener("click", () => showToast("Failed", "Certificate challenge timed out.", "destructive"));
 
-  // Overlays
   const overlayRoot = document.getElementById("overlay-root");
   function closeOverlay() { overlayRoot.innerHTML = ""; }
   function openDialog(opts) {
@@ -256,7 +248,6 @@
     openDialog({ eyebrow: "Inspector", title: "Record metadata", body: "Slide-over sheets dock flush on the right edge behind a dashed rule.", slideOver: true, confirm: "Done" })
   );
 
-  // Icons browser (reads directly from src/icons/*.ts without duplicating data)
   function parseGlyphMap(source) {
     const out = [];
     const re = /(?:"([a-zA-Z0-9_-]+)"|([A-Za-z0-9_]+))\s*:\s*\[([^\]]+)\]/g;

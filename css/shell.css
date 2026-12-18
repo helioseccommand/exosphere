@@ -1,5 +1,3 @@
-/* Application shell: sticky top bar, wordmark, navigation row, warm panel, page column, footer. */
-
 main[data-app-stage] {
   --surface-panel: var(--exo-card);
   --surface-input: var(--exo-well);
@@ -106,7 +104,6 @@ main[data-app-stage] {
   color: var(--ink-quiet);
 }
 
-/* Top bar actions */
 .exo-actions {
   display: flex;
   flex-wrap: wrap;
@@ -143,7 +140,6 @@ main[data-app-stage] {
   color: var(--ink-quiet);
 }
 
-/* Account block */
 .exo-account-wrap {
   position: relative;
   flex: none;
@@ -212,7 +208,6 @@ main[data-app-stage] {
   font: 600 11px/1.2 var(--font-mono);
 }
 
-/* Inline menu switch */
 .exo-switch {
   position: relative;
   width: 34px;
@@ -233,7 +228,6 @@ main[data-app-stage] {
 .exo-switch[data-on] { border-color: var(--exo-menu-ink); background: var(--exo-menu-ink); }
 .exo-switch[data-on]::after { background: var(--exo-lime); transform: translateX(16px); }
 
-/* Search box */
 .exo-search {
   position: relative;
   flex: 0 1 280px;
@@ -264,7 +258,6 @@ main[data-app-stage] {
   color: var(--ink-quiet);
 }
 
-/* Navigation row */
 .exo-menu-row {
   position: relative;
   display: flex;
@@ -297,7 +290,6 @@ main[data-app-stage] {
 .exo-menu-item svg { transition: transform var(--dur-base) var(--ease-decisive); }
 .exo-menu-item[aria-expanded="true"] svg { transform: rotate(180deg); }
 
-/* Status pips */
 .exo-pip {
   display: inline-flex;
   align-items: center;
@@ -337,7 +329,6 @@ main[data-app-stage] {
   color: var(--ink-quiet);
 }
 
-/* Attached navigation panel */
 .exo-panel {
   position: absolute;
   top: 100%;
@@ -395,7 +386,6 @@ main[data-app-stage] {
   to { clip-path: inset(0 0 -80px 0); }
 }
 
-/* Footer */
 .exo-foot {
   display: flex;
   align-items: center;
@@ -416,7 +406,6 @@ main[data-app-stage] {
   padding: 2px 8px;
 }
 
-/* Responsive shell */
 @media (max-width: 1599px) {
   .exo-menu-item { padding-inline: 11px; }
 }
@@ -450,7 +439,6 @@ main[data-app-stage] {
   main.exo-wrap { padding-top: 12px; }
 }
 
-/* Dashboard board grid phone stack */
 @media (max-width: 639px) {
   [data-board-grid] {
     display: flex !important;

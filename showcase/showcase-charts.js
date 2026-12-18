@@ -23,7 +23,6 @@
     target.append(node);
   };
 
-  // ---- Spacing scale ----
   const spWrap = document.getElementById("spacing-scale");
   if (spWrap) {
     [["--sp-1", 4], ["--sp-2", 8], ["--sp-3", 12], ["--sp-4", 16], ["--sp-5", 24], ["--sp-6", 32], ["--sp-7", 48], ["--sp-8", 64]].forEach(([tok, px]) => {
@@ -37,7 +36,6 @@
     });
   }
 
-  // ---- Gates G1-G10 ----
   const GATES = [
     ["G1", "Deletion test", "Every element must name a real entity, show a real value, or afford a real action."],
     ["G2", "No fake data", "Every number, ID, and label is drawn from values the platform can produce. No lorem ipsum."],
@@ -61,8 +59,6 @@
     });
   }
 
-  // ---- Charts fundamentals ----
-  // 1. HeroStat sparkline
   function makeSparkline(vals, w, ht, color) {
     const svg = el("svg", { "data-viz": "sparkline", viewBox: "0 0 " + w + " " + ht, width: "100%", height: ht });
     const max = Math.max(...vals, 1), min = Math.min(...vals, 0), span = Math.max(1e-6, max - min), pad = 4;
@@ -74,7 +70,6 @@
   mount("ch-hero-spark", makeSparkline([210, 240, 225, 290, 310, 280, 360, 395, 420, 410, 465, 512], 260, 56, "var(--signal-nominal)"));
   mount("ch-sparkline", makeSparkline([12, 18, 9, 24, 16, 31, 22, 27, 19, 34, 28, 41], 280, 110, "var(--viz-1)"));
 
-  // 2. BarMeter (sources + severity)
   function makeBarMeter(rows) {
     const wrap = h("div", "exo-bar-meter-list");
     wrap.setAttribute("data-viz", "bar-meter");
@@ -98,7 +93,6 @@
     { label: "Low", value: 61, color: "var(--sev-low-ink)" },
   ]));
 
-  // 3. Stacked BarChart (Runs per day)
   (function () {
     const days = ["07-08", "07-09", "07-10", "07-11", "07-12", "07-13", "07-14"];
     const ok = [18, 22, 19, 41, 28, 24, 31], fail = [2, 1, 4, 9, 3, 2, 1], max = 50;
@@ -117,7 +111,6 @@
     mount("ch-barchart", svg);
   })();
 
-  // 4. Histogram with SLA line
   (function () {
     const bins = [2, 9, 17, 24, 21, 16, 12, 9, 7, 5, 4, 3, 2, 2, 1, 3];
     const w = 280, ht = 140, pl = 24, pb = 20, pt = 14, cw = w - pl - 8, ch = ht - pt - pb, bw = cw / bins.length;
@@ -133,7 +126,6 @@
     mount("ch-histogram", svg);
   })();
 
-  // 5. DotPlot
   (function () {
     const rows = [["CRIT", 46, 8], ["HIGH", 71, 19], ["MED", 128, 62], ["LOW", 214, 143], ["ID", 96, 24], ["EDR", 58, 17]];
     const w = 280, ht = 145, pl = 44, cw = w - pl - 12, rh = (ht - 16) / rows.length;
@@ -148,7 +140,6 @@
     mount("ch-dotplot", svg);
   })();
 
-  // 6. DotStrip
   (function () {
     const rows = [
       ["CrowdStrike", [61, 68, 72, 74, 77, 79, 83, 86, 88, 94], 78],
@@ -168,7 +159,6 @@
     mount("ch-dotstrip", svg);
   })();
 
-  // 7. Gauge
   (function () {
     const w = 240, ht = 135, cx = 120, cy = 104, r = 74, ratio = 34.12 / 50;
     const arc = (t) => [cx + Math.cos(Math.PI + t * Math.PI) * r, cy + Math.sin(Math.PI + t * Math.PI) * r];
@@ -181,7 +171,6 @@
     mount("ch-gauge", svg);
   })();
 
-  // 8. RankedShareBar
   mount("ch-ranked", makeBarMeter([
     { label: "CrowdStrike (42%)", value: 173, color: "var(--viz6-1)" },
     { label: "Active Directory (23%)", value: 96, color: "var(--viz6-2)" },
@@ -191,7 +180,6 @@
     { label: "Tenable (3%)", value: 11, color: "var(--viz6-6)" },
   ]));
 
-  // 9. Sankey
   (function () {
     const w = 340, ht = 180;
     const svg = el("svg", { "data-viz": "sankey", viewBox: "0 0 " + w + " " + ht, width: "100%", height: ht });
@@ -215,7 +203,6 @@
     mount("ch-sankey", svg);
   })();
 
-  // 10. StackedAreaChart
   (function () {
     const cr = [3, 2, 4, 9, 6, 3, 2, 5, 4, 3], hi = [11, 9, 14, 22, 18, 12, 10, 16, 13, 11], me = [24, 21, 26, 31, 29, 25, 22, 28, 26, 24], lo = [38, 34, 41, 44, 40, 36, 33, 39, 37, 35];
     const bands = [[cr, "var(--signal-red-ink)"], [hi, "var(--signal-amber-ink)"], [me, "var(--sev-medium-ink)"], [lo, "var(--sev-low-ink)"]];
@@ -232,7 +219,6 @@
     mount("ch-stacked-area", svg);
   })();
 
-  // 11. TimeSeriesChart
   (function () {
     const team = [18.4, 17.1, 16.8, 15.2, 14.9, 13.4, 12.8, 11.6, 11.9, 10.4, 9.8, 9.1, 8.6, 8.2];
     const org = team.map((_, i) => 19.6 - i * 0.18);
@@ -246,8 +232,6 @@
     mount("ch-timeseries", svg);
   })();
 
-  // ---- Distributions ----
-  // Radar
   (function () {
     const axes = ["ID", "EDR", "NET", "DATA", "CLOUD", "OT", "MAIL", "BKUP"];
     const cur = [82, 74, 61, 55, 78, 34, 88, 66], base = [71, 70, 58, 49, 62, 30, 84, 58];
@@ -262,7 +246,6 @@
     mount("ch-radar", svg);
   })();
 
-  // Bubble
   (function () {
     const pts = [["AD", 18, 72, 412], ["EDR", 62, 41, 268], ["MS", 74, 22, 103], ["DNS", 39, 58, 176], ["VPN", 27, 34, 61], ["SaaS", 81, 63, 88], ["OT", 12, 19, 24], ["MAIL", 55, 81, 149]];
     const w = 260, ht = 180, pl = 20, ch = 146, cw = 224;
@@ -277,7 +260,6 @@
     mount("ch-bubble", svg);
   })();
 
-  // Ridgeline
   (function () {
     const rows = [["TIER 0", [2, 3, 5, 9, 14, 11, 7, 4, 3, 2, 2, 1]], ["TIER 1", [4, 6, 11, 19, 26, 22, 15, 9, 6, 4, 3, 2]], ["TIER 2", [7, 12, 21, 34, 41, 36, 27, 18, 12, 8, 6, 4]], ["NONE", [3, 5, 8, 13, 17, 21, 26, 22, 16, 11, 7, 5]]];
     const w = 260, ht = 175, pl = 52, cw = 198;
@@ -291,7 +273,6 @@
     mount("ch-ridgeline", svg);
   })();
 
-  // Candlestick
   (function () {
     const cs = [[18.4, 21.2, 17.9, 22.6], [21.2, 19.6, 18.8, 22.1], [19.6, 24.8, 19.1, 25.4], [24.8, 23.1, 22.4, 26.2], [23.1, 28.6, 22.8, 29.4], [28.6, 26.2, 25.1, 29.8], [26.2, 31.4, 25.9, 32.2], [31.4, 29.8, 28.6, 32.6], [29.8, 34.1, 29.2, 34.8], [34.1, 33.2, 31.8, 35.1]];
     const w = 260, ht = 165, pl = 20, cw = 230, ch = 135, yOf = (v) => 12 + ch - ((v - 16) / 22) * ch, step = cw / cs.length;
@@ -305,7 +286,6 @@
     mount("ch-candlestick", svg);
   })();
 
-  // Mosaic
   (function () {
     const cols = [
       ["CS", 412, [18, 74, 168, 152]], ["AD", 268, [31, 88, 92, 57]], ["GR", 141, [4, 22, 61, 54]], ["UM", 79, [1, 9, 33, 36]],
@@ -324,7 +304,6 @@
     mount("ch-mosaic", svg);
   })();
 
-  // MembershipMatrix
   (function () {
     const rows = [[[1, 0, 0], 168], [[0, 1, 0], 94], [[0, 0, 1], 61], [[1, 1, 0], 43], [[1, 0, 1], 19], [[0, 1, 1], 15], [[1, 1, 1], 12]];
     const wrap = h("div", "sc-col");
@@ -339,7 +318,6 @@
     mount("ch-membership", wrap);
   })();
 
-  // MatrixHeatmap (square, diagonal voided)
   (function () {
     const lbls = ["REC", "ACC", "EXE", "PER", "PRI", "EVA"];
     const w = 260, ht = 170, pl = 34, pt = 18, cw = (w - pl - 6) / 6, ch = (ht - pt - 6) / 6;
@@ -355,7 +333,6 @@
     mount("ch-matrix", svg);
   })();
 
-  // Hour x Day heatmap
   (function () {
     const w = 280, ht = 150, pl = 28, pt = 12, cw = (w - pl - 4) / 24, ch = (ht - pt - 8) / 7;
     const days = ["M", "T", "W", "T", "F", "S", "S"];
@@ -370,7 +347,6 @@
     mount("ch-hourday", svg);
   })();
 
-  // CalendarHeatmap (16 weeks with outage void)
   (function () {
     const w = 280, ht = 135, cw = (w - 12) / 16, ch = (ht - 12) / 7;
     const svg = el("svg", { "data-viz": "calendar-heatmap", viewBox: "0 0 " + w + " " + ht, width: "100%", height: ht });
@@ -383,8 +359,6 @@
     mount("ch-calendar", svg);
   })();
 
-  // ---- Flows & Composition ----
-  // Chord
   (function () {
     const segs = ["DMZ", "Corp", "Prod", "OT", "Mgmt", "Cloud"];
     const w = 240, ht = 190, cx = 120, cy = 95, r = 68;
@@ -400,7 +374,6 @@
     mount("ch-chord", svg);
   })();
 
-  // Sunburst
   (function () {
     const groups = [["var(--viz6-1)", [173, 68]], ["var(--viz6-2)", [96, 33]], ["var(--viz6-6)", [42, 17]]];
     const tot = 429, w = 240, ht = 190, cx = 120, cy = 95;
@@ -423,7 +396,6 @@
     mount("ch-sunburst", svg);
   })();
 
-  // IncidentTimeline
   (function () {
     const phases = [["RECON", 2.2], ["ACCESS", 1.6], ["LATERAL", 2.6], ["EXFIL", 1.4]];
     const evs = [[0.06, "00:14Z scan", "obs"], [0.3, "01:12Z beacon", "warn"], [0.52, "02:02Z svc-backup", "warn"], [0.66, "02:41Z DC01", "det"], [0.88, "03:26Z contained", "res"]];
@@ -447,7 +419,6 @@
     mount("ch-incident-tl", svg);
   })();
 
-  // ---- Diagram scaffolds (Screen vs Paper) ----
   const diagGrid = document.getElementById("diagrams-grid");
   if (diagGrid) {
     const names = [

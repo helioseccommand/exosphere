@@ -1,10 +1,5 @@
-/* GENERATED — do not edit by hand. Regenerate with scratchpad/geo/gen.mjs.
- *
- * Natural Earth 1:110m country outlines, baked in so the map ships no
- * runtime geo dependency or network request.
- */
+/* Generated Natural Earth 1:110m outlines; do not edit by hand. */
 
-/** viewBox of the projected drawing — the ink, with no dead margin. */
 export const MAP_VIEWBOX = { width: 887.61, height: 460 } as const;
 
 /** Fitted projection constants: x = TX + K*rawX, y = TY - K*rawY. */
@@ -14,7 +9,6 @@ const TY = 226.4157307218056;
 
 const DEG = Math.PI / 180;
 
-/** Project [lon, lat] in degrees to viewBox coordinates. */
 export function project(lon: number, lat: number): [number, number] {
   const lambda = lon * DEG;
   const phi = lat * DEG;

@@ -1,8 +1,7 @@
-/** Subject-colour panel tones (never encode state). */
+/** Subject-colour panel tones; never encode state. */
 export const PANEL_TONES = ["amber", "plum", "moss", "sky", "sand", "red", "block"] as const;
 export type PanelTone = (typeof PANEL_TONES)[number];
 
-/** Record status tones for cards, tags, and record marks. */
 export const STATUS_TONES = ["live", "ok", "bad", "warn", "idle"] as const;
 export type StatusTone = (typeof STATUS_TONES)[number];
 
@@ -20,7 +19,6 @@ export const OUTCOMES = [
 ] as const;
 export type Outcome = (typeof OUTCOMES)[number];
 
-/** Canonical data-kit hooks styled by css/elements.css. */
 export const KIT_HOOKS = [
   "button",
   "card",
@@ -67,7 +65,6 @@ export const KIT_HOOKS = [
 ] as const;
 export type KitHook = (typeof KIT_HOOKS)[number];
 
-/** Canonical data-viz identifiers styled by css/viz.css. */
 export const VIZ_KINDS = [
   "action-stream",
   "ad-graph",
@@ -125,7 +122,7 @@ export const VIZ_KINDS = [
 ] as const;
 export type VizKind = (typeof VIZ_KINDS)[number];
 
-/** The four infinite CSS animation names permitted across the design system. */
+/** Four infinite CSS animations permitted across Exosphere. */
 export const ALLOWED_INFINITE_ANIMATIONS = [
   "exo-step",
   "exo-march",
@@ -133,7 +130,6 @@ export const ALLOWED_INFINITE_ANIMATIONS = [
   "exo-emblem-blink",
 ] as const;
 
-/** Export/print paper palette (mirrors tokens.json paper block). */
 export const EXPORT_PALETTE = {
   paper: "#FFFDF9",
   paperSunk: "#F4F2ED",

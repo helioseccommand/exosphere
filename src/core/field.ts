@@ -1,5 +1,4 @@
-/** Dot-field ground geometry and canvas painter.
- *  Draws the emblem's 8px dot grid with three large arcs positioned right of the page column. */
+/** 8px dot-field ground painter mounted onto --exo-field on <html>. */
 
 export const FIELD_PITCH = 8;
 export const FIELD_CELL = 1.6;
@@ -48,7 +47,7 @@ export type FieldPainter = {
   fill(): void;
 };
 
-/** Paints the field batched by opacity bucket so a viewport takes at most 24 fills. */
+/** Batches cells into 24 opacity buckets to cap canvas fills per viewport. */
 export function drawField(ctx: FieldPainter, size: FieldSize, ink: string, peak: number): void {
   const buckets: number[][] = Array.from({ length: BUCKETS + 1 }, () => []);
   for (let y = FIELD_PITCH / 2; y < size.height; y += FIELD_PITCH) {
@@ -71,7 +70,6 @@ export function drawField(ctx: FieldPainter, size: FieldSize, ink: string, peak:
   ctx.globalAlpha = 1;
 }
 
-/** Mounts the dot field onto <html> as --exo-field and --exo-field-size. Returns a cleanup fn. */
 export function mountField(root: HTMLElement = document.documentElement): () => void {
   const FIELD = "--exo-field";
   const FIELD_SIZE = "--exo-field-size";

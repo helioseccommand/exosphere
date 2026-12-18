@@ -1,5 +1,4 @@
-/* Scoped print/export document paper palette.
- * Never invert for dark mode; every selector must remain under .doc-paper. */
+/* Scoped print/export paper palette; never invert or escape .doc-paper. */
 
 .doc-paper {
   --doc-paper: #FFFDF9;

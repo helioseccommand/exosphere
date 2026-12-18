@@ -1,13 +1,4 @@
-"""The Exosphere variant of the Heliosphere mark.
-
-The MACHINE emblem (frontend/assets/icon.svg) redrawn on one 8-unit pixel grid: the same core,
-three arcs facing the wind, nine rays, dither tail, beacon and corner brackets, with the top
-bar's sun as the core and lime as the accent. Writes the asset files and the geometry module the
-animated emblem reads, so the files and the component never drift apart.
-
-    python3 -m venv /tmp/fonts && /tmp/fonts/bin/pip install fonttools==4.55.3 brotli==1.1.0
-    /tmp/fonts/bin/python scripts/gen-exosphere-mark.py
-"""
+"""Generate Exosphere SVG brand assets and src/core/emblemGeometry.ts on an 8-unit grid."""
 import math
 import re
 from pathlib import Path
@@ -20,14 +11,14 @@ from fontTools.varLib import instancer
 ROOT = Path(__file__).resolve().parent.parent
 FONTS = ROOT / "fonts" / "woff2"
 
-P = 8  # cell pitch
-CX, CY = 132, 128  # the core, where the MACHINE asset has it
-SUN = ["0010100", "0000000", "1011101", "0011100", "1011101", "0000000", "0010100"]  # ExoTopMenu's BrandMark
+P = 8
+CX, CY = 132, 128
+SUN = ["0010100", "0000000", "1011101", "0011100", "1011101", "0000000", "0010100"]
 R_OUT, R_MID, R_IN = 12, 9, 6
 
 
 def ring(r):
-    """Midpoint circle, the half facing the wind (a <= 0), ordered from the top round the left."""
+    """Windward half (a <= 0) of a midpoint circle, ordered top to bottom."""
     pts = set()
     x, y, d = r, 0, 1 - r
     while x >= y:
@@ -47,7 +38,6 @@ MID = ring(R_MID)
 INNER = ring(R_IN)
 CORE = [(x - 3, y - 3) for y, row in enumerate(SUN) for x, c in enumerate(row) if c == "1"]
 
-# The nine rays: the grid dots along each of the asset's ray angles, lit.
 RAY_ENDS = [(112.9, 19.7), (77.0, 32.7), (47.7, 57.3), (28.6, 90.4), (22.0, 128.0), (28.6, 165.6), (47.7, 198.7), (77.0, 223.3), (112.9, 236.3)]
 _taken = set(ring(R_OUT)) | set(MID) | set(INNER) | {(a, b) for a in range(-3, 4) for b in range(-3, 4)}
 RAYS = []
@@ -58,12 +48,11 @@ for ex, ey in RAY_ENDS:
         if c not in _taken and c not in RAYS:
             RAYS.append(c)
 
-# The tail: columns widen and fade as the wind runs out, ending at the beacon.
+# Tail columns: x -> (half-height, cell size, center opacity).
 WIND_SPEC = {5: (0, 6, 0.9), 6: (0, 6, 0.82), 7: (1, 5, 0.74), 8: (1, 5, 0.66), 9: (2, 4, 0.57), 10: (2, 4, 0.49), 11: (3, 3, 0.41), 12: (3, 3, 0.33)}
 WIND = [(a, b, s, round(max(0.12, o - 0.08 * abs(b)), 2)) for a, (h, s, o) in WIND_SPEC.items() for b in range(-h, h + 1)]
 BEACON = (13, 0)
 
-# Sizes of a cell's square in each part.
 SIZE = {"outer": 6, "mid": 6, "inner": 3, "core": 8, "ray": 1.6, "beacon": 8}
 
 PALETTES = {
@@ -99,7 +88,6 @@ def icon_body(p, grid_id):
 
 
 def outline(font, text, size, wght, x, baseline):
-    """Lettering as one path, so the files need no font."""
     f = TTFont(FONTS / font)
     if "fvar" in f:
         f = instancer.instantiateVariableFont(f, {"wght": wght})
@@ -114,7 +102,7 @@ def outline(font, text, size, wght, x, baseline):
 
 WORD_D = outline("pixelify-sans-var-normal-latin.woff2", "command", 92, 600, 198, 108)
 TAG_D = outline("instrument-sans-var-normal-latin.woff2", "Heliosphere Security", 30, 500, 222, 140)
-TAG_MARK = (200, 128, 12)  # the beacon, again, as the tagline's bullet
+TAG_MARK = (200, 128, 12)
 
 
 def icon(p, plate):
@@ -134,7 +122,7 @@ def wordmark(p, plate):
 
 
 def favicon():
-    """The top bar's mark: the sun in ink on a lime plate. The full emblem is noise below 48px."""
+    """11x11 sun mark on lime; full emblem is illegible below 48px."""
     cells = "".join(f'<rect x="{x + 2}" y="{y + 2}" width="1" height="1"/>' for y, row in enumerate(SUN) for x, c in enumerate(row) if c == "1")
     return f'<svg {HEAD} viewBox="0 0 11 11" width="256" height="256" shape-rendering="crispEdges"><rect width="11" height="11" fill="#cdf044"/><g fill="#131316">{cells}</g></svg>\n'
 

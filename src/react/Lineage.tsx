@@ -103,7 +103,7 @@ const CONSTELLATION_W = 72;
 const CONSTELLATION_H = 44;
 
 export interface ConstellationProps {
-  /** Rendered width in px; height follows the 72x44 ratio. */
+  /** Width in px; height follows 72x44 ratio. */
   size?: number;
   className?: string;
 }

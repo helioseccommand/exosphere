@@ -65,7 +65,6 @@ export function AttackPathMap({ paths }: { paths: readonly AttackPathRecord[] })
     activeNodes.add(e.to);
   }
 
-  // Assign rank (column) via BFS longest-path distance from roots
   const allNodes = new Map<string, "user" | "computer" | "group">();
   const indeg = new Map<string, number>();
   const adj = new Map<string, AttackPathEdge[]>();

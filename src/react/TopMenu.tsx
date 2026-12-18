@@ -67,10 +67,7 @@ function PipMark({ pip }: { pip: ExoNavPip }) {
   );
 }
 
-/**
- * Exosphere shell supermenu: brand row, single navigation row whose active tab joins seamlessly
- * to its attached warm gradient panel, and a folded compact all-pages mode.
- */
+/** Shell top bar with attached warm dropdown panel and compact all-pages mode. */
 export function ExoTopMenu({
   items,
   foot = [],

@@ -39,7 +39,7 @@ export function applyVizPalette(palette: VizPaletteName): void {
   else root.dataset.vizPalette = palette;
 }
 
-/** Inline pre-paint script for SSR/HTML shells. Prevents flash of wrong theme. */
+/** Pre-paint script to prevent flash of wrong theme. */
 export const PRE_PAINT_THEME =
   'var d=document.documentElement,t="dark";try{if(localStorage.getItem("' +
   THEME_STORAGE_KEY +

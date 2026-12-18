@@ -23,10 +23,7 @@ export interface ExoLimeHeroProps {
   children?: ReactNode;
 }
 
-/**
- * Full-bleed lime entry and hero surface with inverted dark ink (#131316 on #cdf044).
- * Reserved for top-level entry pages, hero bands, and handoff surfaces.
- */
+/** Full-bleed lime entry surface (#cdf044 / #131316); not for workspace panels. */
 export function ExoLimeHero({
   kicker,
   title,
@@ -78,7 +75,7 @@ export interface ExoLoadingScreenProps {
   tone?: "dark" | "lime" | "light";
   label?: string;
   phase?: string;
-  /** Determinate progress value from 0 to 100. */
+  /** 0 to 100. */
   progress?: number;
   mark?: ReactNode;
   action?: ReactNode;
@@ -88,9 +85,6 @@ export interface ExoLoadingScreenProps {
   className?: string;
 }
 
-/**
- * Full-viewport or contained loading screen reusing the canonical stepping-pixel loader.
- */
 export function ExoLoadingScreen({
   tone = "dark",
   label = "Loading workspace",
@@ -144,9 +138,6 @@ export interface ExoTransitionCurtainProps {
   className?: string;
 }
 
-/**
- * One-shot clip-path curtain for sign-in, workspace switch, and route handoffs.
- */
 export function ExoTransitionCurtain({
   open,
   phase = "hold",
