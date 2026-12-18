@@ -375,4 +375,327 @@
       densTbl.setAttribute("data-density", b.dataset.val);
     });
   }
+
+  // ---- 8. Atmosphere: responsive 1:1 pixel AmbientTelemetry ----
+  const atmoHost = document.getElementById("ambient-telemetry-demo");
+  const atmoBtn = document.getElementById("atmo-toggle");
+  if (atmoHost) {
+    const H = 170, INSET = 26;
+    const nodes = [
+      { id: "edge", x: 0.06, y: 0.72, label: "edge" },
+      { id: "collector", x: 0.48, y: 0.24 },
+      { id: "command", x: 0.92, y: 0.54, label: "command" },
+    ];
+    const hops = [
+      { from: "edge", to: "collector" },
+      { from: "collector", to: "command" },
+    ];
+    let active = true;
+
+    function renderAtmo() {
+      const W = Math.max(240, Math.round(atmoHost.clientWidth) || 640);
+      const pts = Object.fromEntries(nodes.map((n) => [n.id, { x: INSET + n.x * (W - INSET * 2), y: INSET + n.y * (H - INSET * 2), label: n.label }]));
+      const d = hops.map((hp) => "M " + pts[hp.from].x.toFixed(2) + " " + pts[hp.from].y.toFixed(2) + " L " + pts[hp.to].x.toFixed(2) + " " + pts[hp.to].y.toFixed(2)).join(" ");
+      atmoHost.innerHTML = "";
+      const svg = el("svg", { "data-viz": "ambient-telemetry", class: "exo-telemetry-svg", viewBox: "0 0 " + W + " " + H, preserveAspectRatio: "none", "aria-hidden": "true" });
+      svg.append(
+        el("path", { d, fill: "none", stroke: "var(--hairline)", "stroke-width": 1.5 }),
+        el("path", { d, fill: "none", stroke: "var(--signal-nominal)", "stroke-width": 1.5, "stroke-dasharray": "3 11", "stroke-linecap": "butt", opacity: active ? 0.85 : 0.4 })
+      );
+      nodes.forEach((n) => {
+        const p = pts[n.id];
+        if (n.id === "command") {
+          svg.append(
+            el("circle", { cx: p.x.toFixed(2), cy: p.y.toFixed(2), r: 10, fill: "none", stroke: "var(--hairline-strong)", "stroke-width": 1.5 }),
+            el("circle", { cx: p.x.toFixed(2), cy: p.y.toFixed(2), r: 5, fill: active ? "var(--signal-nominal)" : "var(--ink-secondary)" })
+          );
+          if (p.label) svg.append(el("text", { x: p.x.toFixed(2), y: (p.y + 20).toFixed(2), "text-anchor": "middle", fill: "var(--ink-secondary)", "font-size": 9, "font-family": "var(--font-mono)", "letter-spacing": "0.06em" }, p.label));
+        } else {
+          svg.append(el("circle", { cx: p.x.toFixed(2), cy: p.y.toFixed(2), r: 2.5, fill: "var(--ink-quiet)" }));
+          if (p.label) svg.append(el("text", { x: p.x.toFixed(2), y: (p.y + 13).toFixed(2), "text-anchor": "middle", fill: "var(--ink-quiet)", "font-size": 9, "font-family": "var(--font-mono)", "letter-spacing": "0.06em" }, p.label));
+        }
+      });
+      atmoHost.append(svg);
+      const cap = document.createElement("div");
+      cap.className = "exo-telemetry-caption";
+      cap.textContent = "Connector telemetry — wall idle state";
+      const foot = document.createElement("div");
+      foot.className = "exo-telemetry-footnote";
+      foot.textContent = "events flow only while events flow — silence looks still";
+      const sr = document.createElement("span");
+      sr.className = "exo-sr-only";
+      sr.textContent = "Connector telemetry. Route: edge to command. " + (active ? "Events flowing." : "Idle.");
+      atmoHost.append(cap, foot, sr);
+    }
+
+    if (atmoBtn) {
+      atmoBtn.addEventListener("click", () => {
+        active = !active;
+        atmoBtn.textContent = "State: " + (active ? "active" : "idle");
+        atmoBtn.setAttribute("aria-pressed", String(active));
+        renderAtmo();
+      });
+    }
+    if (typeof ResizeObserver !== "undefined") {
+      new ResizeObserver(renderAtmo).observe(atmoHost);
+    }
+    renderAtmo();
+  }
+
+  // ---- 9. Interactive Supermenu + Account Panel ----
+  const smHost = document.getElementById("supermenu-demo");
+  const smSeg = document.getElementById("sm-mode-seg");
+  const smNote = document.getElementById("sm-status-note");
+  if (smHost) {
+    const pixelSvg = (rows, scale) => {
+      const w = rows[0].length, h = rows.length;
+      let rects = "";
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (rows[y][x] === "1") rects += '<rect x="' + x + '" y="' + y + '" width="1.02" height="1.02"/>';
+      return '<svg width="' + w * scale + '" height="' + h * scale + '" viewBox="0 0 ' + w + " " + h + '" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">' + rects + "</svg>";
+    };
+    const DOWN = pixelSvg(["10001", "01010", "00100"], 2);
+    const ARROW = pixelSvg(["01111", "00011", "00101", "01001", "10000"], 3);
+    const pipHtml = (p) => !p ? "" : '<span class="exo-pip"' + (p.tone && p.tone !== "nominal" ? ' data-tone="' + p.tone + '"' : "") + ' title="' + p.label + '"><span aria-hidden="true" class="exo-pip-dot"></span>' + (p.count !== undefined ? '<span aria-hidden="true">' + p.count + "</span>" : "") + '<span class="exo-sr-only">' + p.label + "</span></span>";
+
+    const NAV = [
+      { key: "overview", label: "Overview", href: "#overview", current: false, entries: [] },
+      {
+        key: "autonomy", label: "Autonomy", current: true, pip: { tone: "warn", count: 2, label: "2 approvals waiting" },
+        entries: [
+          { key: "a-over", label: "Overview", href: "#autonomy", hint: "Live fleet posture and budgets" },
+          { key: "a-approvals", label: "Approvals", href: "#autonomy/approvals", hint: "Actions paused for an operator", pip: { tone: "warn", count: 2, label: "2 waiting" } },
+          { key: "a-runs", label: "Agent runs", href: "#autonomy/runs", hint: "Execution traces and token spend" },
+          { key: "a-agents", label: "Agents", href: "#autonomy/agents", hint: "12 configured specialists" },
+          { key: "a-workflows", label: "Workflows", href: "#autonomy/workflows" },
+          { key: "a-schedules", label: "Schedules", href: "#autonomy/schedules" },
+          { key: "a-config", label: "Configuration", href: "#autonomy/config" },
+        ],
+      },
+      {
+        key: "operate", label: "Operate", pip: { tone: "bad", count: 1, label: "1 critical alert" },
+        entries: [
+          { key: "o-alerts", label: "Alerts", href: "#operate/alerts", hint: "Unified triage queue", pip: { tone: "bad", count: 1, label: "1 critical" } },
+          { key: "o-cases", label: "Cases", href: "#operate/cases", hint: "Active investigations and lineage" },
+          { key: "o-hunt", label: "Threat hunting", href: "#operate/hunt", hint: "Saved queries and timelines" },
+          { key: "o-intel", label: "Intelligence", href: "#operate/intel", hint: "Adversaries and IOC feeds" },
+          { key: "o-replay", label: "Incident replay", href: "#operate/replay" },
+          { key: "o-wall", label: "Wall display", href: "#operate/wall" },
+        ],
+      },
+      {
+        key: "manage", label: "Manage",
+        entries: [
+          { key: "m-assets", label: "Assets", href: "#manage/assets", hint: "Endpoints, identities, and tiers" },
+          { key: "m-paths", label: "Attack paths", href: "#manage/paths", hint: "Reachability to Tier 0" },
+          { key: "m-vulns", label: "Vulnerabilities", href: "#manage/vulns", hint: "Exposure and patch SLA" },
+          { key: "m-posture", label: "Posture", href: "#manage/posture", hint: "Control coverage by domain" },
+        ],
+      },
+      {
+        key: "configure", label: "Configure",
+        entries: [
+          { key: "c-conn", label: "Connectors", href: "#configure/connectors", hint: "8 healthy telemetry feeds" },
+          { key: "c-users", label: "Users and roles", href: "#configure/users", hint: "RBAC and SSO settings" },
+          { key: "c-audit", label: "Audit log", href: "#configure/audit", hint: "Immutable operator history" },
+        ],
+      },
+    ];
+    let compact = false, openKey = "autonomy", accountOpen = false, anchorLeft = 104, anchorTop = 94;
+    let swState = { dense: false, sounds: true };
+
+    function setNote(msg) { if (smNote) smNote.textContent = msg; }
+
+    function renderSM() {
+      const active = NAV.find((i) => i.key === openKey && i.entries.length > 0);
+      const firstPip = NAV.find((i) => i.pip)?.pip || null;
+      const big = active ? active.entries.slice(0, 4) : [];
+      const rest = active ? active.entries.slice(4) : [];
+
+      smHost.innerHTML =
+        '<header class="exo-top" data-contained="true">' +
+          '<div class="exo-wrap exo-top-root" id="sm-root">' +
+            '<div class="exo-brand-row">' +
+              '<a href="#supermenu" class="exo-brand exo-focus" data-sm-nav="Overview">' +
+                '<span class="exo-wordmark">' +
+                  '<span style="font:600 19px/1 var(--font-pixel);letter-spacing:0">command</span>' +
+                  '<span class="exo-wordmark-tag">Heliosphere Security</span>' +
+                "</span>" +
+                '<span class="exo-version">v1.0.0</span>' +
+              "</a>" +
+              '<span class="exo-status" title="Autonomy nominal"><span aria-hidden="true" class="exo-pip-dot"></span>Nominal<span class="exo-status-runs">4 runs</span></span>' +
+              '<div class="exo-search"><div class="exo-search-field"><input type="search" placeholder="Search alerts, hosts, runs…" aria-label="Search preview" /><span class="exo-search-mark exo-mono" style="font-size:10px">/</span></div></div>' +
+              '<div class="exo-top-slot"><div class="exo-actions">' +
+                '<div class="exo-account-wrap">' +
+                  '<button type="button" class="exo-me exo-focus" id="sm-me" aria-haspopup="menu" aria-expanded="' + accountOpen + '"' + (accountOpen ? ' data-open="true"' : "") + '>JK<span aria-hidden="true" class="exo-me-pip"></span></button>' +
+                  (accountOpen ? (
+                    '<div class="exo-account-panel" role="menu">' +
+                      '<div class="exo-account-who"><b>Jordan Keller</b><small>Lead SOC Analyst · org-east</small></div>' +
+                      '<button type="button" class="exo-account-item exo-focus" role="menuitem" data-sm-nav="Inbox"><span>Notifications</span><span class="exo-account-note">3</span></button>' +
+                      '<button type="button" class="exo-account-item exo-focus" role="menuitemcheckbox" aria-checked="' + swState.dense + '" data-sm-sw="dense"><span>Dense tables</span><span class="exo-switch"' + (swState.dense ? ' data-on="true"' : "") + "></span></button>" +
+                      '<button type="button" class="exo-account-item exo-focus" role="menuitemcheckbox" aria-checked="' + swState.sounds + '" data-sm-sw="sounds"><span>Alert chime</span><span class="exo-switch"' + (swState.sounds ? ' data-on="true"' : "") + "></span></button>" +
+                      '<button type="button" class="exo-account-item exo-account-out exo-focus" role="menuitem" data-sm-nav="Sign out"><span>Sign out</span></button>' +
+                    "</div>"
+                  ) : "") +
+                "</div>" +
+              "</div></div>" +
+            "</div>" +
+            '<nav class="exo-menu-row" aria-label="Supermenu preview" id="sm-row">' +
+              (compact
+                ? '<button type="button" class="exo-menu-item exo-focus" data-sm-key="__all" aria-haspopup="true" aria-expanded="' + (openKey === "__all") + '">Menu' + pipHtml(firstPip) + DOWN + '</button><span class="exo-menu-item" aria-current="true">Autonomy</span>'
+                : NAV.map((it) => it.entries.length === 0
+                    ? '<a href="' + it.href + '" class="exo-menu-item exo-focus" data-sm-nav="' + it.label + '">' + it.label + "</a>"
+                    : '<button type="button" class="exo-menu-item exo-focus" data-sm-key="' + it.key + '" aria-haspopup="true" aria-expanded="' + (openKey === it.key) + '"' + (it.current ? ' aria-current="true"' : "") + ">" + it.label + pipHtml(it.pip) + DOWN + "</button>"
+                  ).join("")) +
+              '<span class="exo-menu-foot"><a href="#help" class="exo-menu-item exo-focus" data-sm-nav="Help">Help' + pipHtml({ tone: "nominal", count: 1, label: "1 new note" }) + "</a></span>" +
+            "</nav>" +
+            (openKey === "__all" ? (
+              '<div class="exo-panel exo-panel-all" role="group" aria-label="All pages" style="left:0;top:' + anchorTop + 'px">' +
+                NAV.map((it) => "<section><h6>" + it.label + "</h6>" + (it.entries.length ? it.entries : [it]).map((e) => '<a href="' + e.href + '" class="exo-panel-link exo-focus" data-sm-nav="' + e.label + '">' + e.label + pipHtml(e.pip) + "</a>").join("") + "</section>").join("") +
+              "</div>"
+            ) : "") +
+            (active ? (
+              '<div class="exo-panel" role="group" aria-label="' + active.label + '" style="left:' + anchorLeft + "px;top:" + anchorTop + "px;grid-template-columns:" + (rest.length ? "1.35fr 1fr" : "1fr") + ";width:" + (rest.length ? "min(760px, calc(100% - 20px))" : "min(440px, calc(100% - 20px))") + '">' +
+                "<section><h6>" + active.label + "</h6>" +
+                  big.map((e) => '<a href="' + e.href + '" class="exo-panel-big exo-focus" data-sm-nav="' + active.label + " / " + e.label + '"><b>' + e.label + pipHtml(e.pip) + "</b>" + (e.hint ? "<small>" + e.hint + "</small>" : "") + ARROW + "</a>").join("") +
+                "</section>" +
+                (rest.length ? "<section><h6>More in " + active.label + "</h6>" + rest.map((e) => '<a href="' + e.href + '" class="exo-panel-link exo-focus" data-sm-nav="' + active.label + " / " + e.label + '">' + e.label + pipHtml(e.pip) + "</a>").join("") + "</section>" : "") +
+              "</div>"
+            ) : "") +
+          "</div>" +
+        "</header>";
+
+      const rootEl = document.getElementById("sm-root");
+      const openTrig = (key, btn) => {
+        if (rootEl && btn) {
+          const rr = rootEl.getBoundingClientRect(), tr = btn.getBoundingClientRect();
+          const item = NAV.find((i) => i.key === key);
+          const cap = key === "__all" ? rr.width : (item && item.entries.length > 4 ? 760 : 440);
+          anchorLeft = Math.max(0, Math.min(tr.left - rr.left, Math.max(0, rr.width - Math.min(cap, rr.width))));
+          anchorTop = tr.bottom - rr.top;
+        }
+        accountOpen = false;
+        openKey = key;
+        renderSM();
+      };
+
+      smHost.querySelectorAll("[data-sm-key]").forEach((btn) => {
+        const key = btn.getAttribute("data-sm-key");
+        btn.addEventListener("click", () => { openKey === key ? (openKey = null, renderSM()) : openTrig(key, btn); });
+        btn.addEventListener("pointerenter", (ev) => {
+          if (openKey && openKey !== key && openKey !== "__all" && ev.pointerType === "mouse") openTrig(key, btn);
+        });
+      });
+      const meBtn = document.getElementById("sm-me");
+      if (meBtn) meBtn.addEventListener("click", () => { accountOpen = !accountOpen; if (accountOpen) openKey = null; renderSM(); });
+      smHost.querySelectorAll("[data-sm-sw]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const k = btn.getAttribute("data-sm-sw");
+          swState[k] = !swState[k];
+          renderSM();
+        });
+      });
+      smHost.querySelectorAll("[data-sm-nav]").forEach((link) => {
+        link.addEventListener("click", (ev) => {
+          ev.preventDefault();
+          const lbl = link.getAttribute("data-sm-nav");
+          openKey = null;
+          accountOpen = false;
+          setNote("Selected: " + lbl);
+          renderSM();
+        });
+      });
+    }
+
+    if (smSeg) {
+      smSeg.addEventListener("click", (ev) => {
+        const b = ev.target.closest("button");
+        if (!b) return;
+        smSeg.querySelectorAll("button").forEach((x) => x.setAttribute("aria-checked", String(x === b)));
+        compact = b.dataset.val === "compact";
+        openKey = compact ? "__all" : "autonomy";
+        accountOpen = false;
+        renderSM();
+        const trig = smHost.querySelector('[data-sm-key="' + openKey + '"]');
+        const rootEl = document.getElementById("sm-root");
+        if (trig && rootEl) {
+          const rr = rootEl.getBoundingClientRect(), tr = trig.getBoundingClientRect();
+          anchorLeft = Math.max(0, tr.left - rr.left);
+          anchorTop = tr.bottom - rr.top;
+          renderSM();
+        }
+      });
+    }
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape" && (openKey || accountOpen)) { openKey = null; accountOpen = false; renderSM(); }
+    });
+    document.addEventListener("pointerdown", (ev) => {
+      if ((openKey || accountOpen) && !smHost.contains(ev.target)) { openKey = null; accountOpen = false; renderSM(); }
+    });
+
+    renderSM();
+    requestAnimationFrame(() => {
+      const trig = smHost.querySelector('[data-sm-key="autonomy"]');
+      const rootEl = document.getElementById("sm-root");
+      if (trig && rootEl) {
+        const rr = rootEl.getBoundingClientRect(), tr = trig.getBoundingClientRect();
+        anchorLeft = Math.max(0, tr.left - rr.left);
+        anchorTop = tr.bottom - rr.top;
+        renderSM();
+      }
+    });
+  }
+
+  // ---- 10. Transition curtain & loading screen previews ----
+  const overlayRoot = document.getElementById("overlay-root");
+  function playCurtain(tone) {
+    if (!overlayRoot) return;
+    const node = document.createElement("div");
+    node.className = "exo-transition-curtain";
+    node.setAttribute("data-tone", tone);
+    node.setAttribute("data-phase", "enter");
+    node.innerHTML = '<div class="exo-transition-inner"><span class="exo-transition-label">' + (tone === "lime" ? "Entering console" : "Switching workspace") + '</span><span class="exo-transition-dest">' + (tone === "lime" ? "Security Operations" : "Incident Response") + "</span></div>";
+    overlayRoot.append(node);
+    setTimeout(() => node.setAttribute("data-phase", "hold"), 310);
+    setTimeout(() => node.setAttribute("data-phase", "exit"), 780);
+    setTimeout(() => node.remove(), 1080);
+  }
+  function playLoading(tone) {
+    if (!overlayRoot) return;
+    const node = document.createElement("div");
+    node.className = "exo-loading-screen";
+    node.setAttribute("data-tone", tone);
+    node.setAttribute("role", "status");
+    const mark = tone === "lime"
+      ? '<span style="font:600 32px/1 var(--font-pixel);color:#131316">command</span>'
+      : '<img src="../assets/icons/favicon-exosphere.svg" alt="" width="48" height="48" />';
+    node.innerHTML =
+      '<div class="exo-loading-inner">' +
+        '<div class="exo-loading-mark">' + mark + "</div>" +
+        '<div data-kit="loading"><span data-kit="loading-pixels" aria-hidden="true"><i></i><i></i><i></i></span><span id="exo-lp-lbl">' + (tone === "lime" ? "Signing in" : "Initializing workspace") + "</span></div>" +
+        '<div class="exo-loading-progress"><div class="exo-loading-bar" id="exo-lp-bar" style="width:18%"></div></div>' +
+        '<div class="exo-loading-phase" id="exo-lp-phase">Verifying session</div>' +
+        '<button type="button" data-kit="button" data-variant="ghost" data-size="sm" id="exo-lp-close" style="margin-top:8px">Dismiss (Esc)</button>' +
+      "</div>" +
+      '<div class="exo-loading-foot"><span>heliosphere-command</span><span>preview</span></div>';
+    overlayRoot.append(node);
+    const steps = [[52, "Loading telemetry connectors"], [86, "Syncing agent roster"], [100, "Ready"]];
+    const timers = steps.map(([pct, ph], i) => setTimeout(() => {
+      const bar = node.querySelector("#exo-lp-bar"), phase = node.querySelector("#exo-lp-phase");
+      if (bar) bar.style.width = pct + "%";
+      if (phase) phase.textContent = ph;
+    }, 550 * (i + 1)));
+    const close = () => { timers.forEach(clearTimeout); document.removeEventListener("keydown", onEsc); node.remove(); };
+    const onEsc = (ev) => { if (ev.key === "Escape") close(); };
+    timers.push(setTimeout(close, 2300));
+    document.addEventListener("keydown", onEsc);
+    node.querySelector("#exo-lp-close").addEventListener("click", close);
+  }
+  const cDark = document.getElementById("btn-curtain-dark");
+  const cLime = document.getElementById("btn-curtain-lime");
+  const lDark = document.getElementById("btn-load-dark");
+  const lLime = document.getElementById("btn-load-lime");
+  if (cDark) cDark.addEventListener("click", () => playCurtain("dark"));
+  if (cLime) cLime.addEventListener("click", () => playCurtain("lime"));
+  if (lDark) lDark.addEventListener("click", () => playLoading("dark"));
+  if (lLime) lLime.addEventListener("click", () => playLoading("lime"));
 })();

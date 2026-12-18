@@ -18,8 +18,9 @@ operator consoles, and documentation sites.
    Fields, tables, and canvases keep crisp 1px borders.
 3. **One accent.** Lime (`--exo-lime`, `#cdf044`, ink `#131316`) marks the brand, the accent button,
    an active toggle thumb, a live masthead readout, the bulk-action bar, the empty-state tile, and
-   toast actions. On light backgrounds, the emblem accent switches to primary ink (`#131316`) for
-   contrast.
+   toast actions. Full-bleed lime with inverted dark ink (`#131316`) is also permitted on top-level
+   entry pages, hero bands, and loading or transition screens (never on everyday workspace panels).
+   On light backgrounds, the emblem accent switches to primary ink (`#131316`) for contrast.
 4. **Colour names subject; signals name state.** Panel tones (`amber`, `plum`, `moss`, `sky`,
    `sand`, `red`, `block`) identify what a card is about. They never encode severity or health.
    Signal, severity, outcome, sequential, and series colours are CVD-gated and immutable.
@@ -141,3 +142,22 @@ All transitions and animations collapse under `prefers-reduced-motion: reduce`.
 Long-form printable documents and exports use `.doc-paper` (`css/paper.css`). The nine `--doc-*`
 tokens remain fixed in light paper mode regardless of the active UI theme so authors proofread the
 exact values emitted by PDF and DOCX exporters.
+
+## Entry Surfaces, Loading, and Transitions
+
+`css/surfaces.css` (and `src/react/Screens.tsx`) defines full-bleed entry and handoff surfaces:
+
+- **Lime-ground hero (`.exo-hero-lime`, `ExoLimeHero`).** Uses `--exo-lime` (`#cdf044`) as the page
+  ground with an optional static 10px dot grid (`data-texture="dots"`). All semantic ink, rule,
+  selection, focus-ring, and emblem tokens re-ink to `#131316`; primary and accent buttons invert
+  to `#131316` fill with `#cdf044` text, and ghost buttons use translucent dark borders and fills.
+  Reserve this surface for landing pages, entry heroes, and sign-in/handoff bands rather than
+  recurring operational panels.
+- **Loading screens (`.exo-loading-screen`, `ExoLoadingScreen`).** Supports `dark`, `lime`, and
+  `light` tones in full-viewport or contained (`data-contained="true"`) mode. Combines a centered
+  brand mark, the canonical stepping-pixel loader (`exo-step`), an optional determinate 4px progress
+  bar, a mono-caps phase readout, and bottom edge metadata.
+- **Transition curtains (`.exo-transition-curtain`, `ExoTransitionCurtain`).** One-shot `clip-path`
+  wipes (`exo-curtain-in` / `exo-curtain-out`) in `dark` or `lime` tone for sign-in, workspace
+  switching, and route handoffs. Because these are one-shot animations (never `infinite`), they stay
+  within the four-loop motion budget and collapse cleanly under `prefers-reduced-motion: reduce`.

@@ -48,3 +48,21 @@ Layout patterns use `.exo-*` classes styled by `css/patterns.css`.
   `.exo-hidden-toggle`): Queue cards with solid severity code block (`CRIT`/`HIGH`/`MED`/`LOW`/
   `INFO`), solid age block, optional lime `New` arrival tag, checkbox selection, lime bulk-action
   bar, and live/paused stream bar.
+- **Supermenu and Account Panel** (`.exo-top`, `.exo-menu-row`, `.exo-panel`, `.exo-panel-all`,
+  `.exo-me`, `.exo-account-panel`, `ExoTopMenu`, `ExoAccountMenu`): Brand row over a single
+  navigation row whose open tab joins seamlessly into the attached warm gradient panel. Up to four
+  entries render large in the primary column with an arrow nudge on hover; remaining entries list in
+  a second column (`1.35fr 1fr`). Moving a mouse across tabs while a panel is open switches panels
+  without re-clicking; `compact` mode folds the bar into a single `Menu` trigger displaying all
+  groups in `.exo-panel-all`. Status pips always include screen-reader text. The account initials
+  block opens `.exo-account-panel` with inline `.exo-switch` toggles and an optional unread lime pip.
+- **Atmosphere** (`AmbientTelemetry`, `Constellation`, `ConstellationEmpty`): `AmbientTelemetry`
+  measures its plate with `ResizeObserver` so the SVG viewBox stays 1:1 with CSS pixels, drawing a
+  solid hairline track and dashed nominal overlay between fractional nodes, concentric terminus
+  ring, top-left mono caption, bottom-left footnote, and `AWAITING TELEMETRY` empty state.
+  `Constellation` renders the 72x44 orbital empty-state glyph with square document geometry;
+  `ConstellationEmpty` pairs it with a quiet caption.
+- **Entry, Loading, and Transition Screens** (`ExoLimeHero`, `ExoLoadingScreen`,
+  `ExoTransitionCurtain`): Full-bleed lime-ground hero surface with inverted `#131316` controls,
+  dark/lime/light loading screens reusing the stepping-pixel loader, and one-shot `clip-path`
+  curtain transitions.

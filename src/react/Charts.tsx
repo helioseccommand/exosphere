@@ -364,7 +364,7 @@ export function DotStrip({ rows, width = 280, height = 140 }: { rows: ReadonlyAr
             {r.values.map((v, j) => (
               <rect key={j} x={pl + (v / 100) * cw - 2} y={y - 2} width={4} height={4} fill="var(--ink-secondary)" opacity={0.75} />
             ))}
-            <line x1={pl + (r.median / 100) * cw} y1={y - 7} x2={pl + (r.median / 100) * cw} y2={y + 7} stroke="var(--exo-lime)" strokeWidth={2} />
+            <line x1={pl + (r.median / 100) * cw} y1={y - 7} x2={pl + (r.median / 100) * cw} y2={y + 7} stroke="var(--ink-primary)" strokeWidth={2.5} />
           </g>
         );
       })}

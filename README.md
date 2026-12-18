@@ -35,7 +35,8 @@ Import `css/exosphere.css` for the full system, or pick only the layers you need
 5. `css/viz.css` - charts, sparklines, gauges, maps, security graphs, replay, lineage, and wall telemetry keyed on `data-viz`
 6. `css/graphs.css` - workflow maps, attack path maps, process trees, reticle frame, replay/lineage layouts, dashboard grid, and surface helpers
 7. `css/emblem.css` - animated pixel emblem assembly and signed-out status hooks
-8. `css/paper.css` - scoped `.doc-paper` palette for print/export documents
+8. `css/surfaces.css` - lime-ground hero and entry surfaces, loading screens, and one-shot transition curtains
+9. `css/paper.css` - scoped `.doc-paper` palette for print/export documents
 
 ### TypeScript and React 19 primitives
 
@@ -66,7 +67,7 @@ python3 -m http.server 8080
 | `assets/` | Brand mark SVGs, wordmark lockups, and favicon |
 | `src/core/` | Theme helpers, dot-field painter, Natural Earth 1:110m map geometry, workflow metadata, chart scale helpers, canonical maps, emblem geometry |
 | `src/icons/` | 273 8x8 UI pixel glyphs, 16 shell glyphs, 26 domain glyphs, and 6 state badges |
-| `src/react/` | Standalone React 19 UI primitives, pattern frames, chart/distribution/flow kit, workflow & security graphs, 4-mode world map, replay & lineage kits, diagram scaffolds |
+| `src/react/` | Standalone React 19 UI primitives, supermenu and account panel, lime-ground hero/loading/transition screens, pattern frames, chart/distribution/flow kit, workflow & security graphs, 4-mode world map, replay & lineage kits, diagram scaffolds |
 | `scripts/` | Token CSS generator, conformance gate, and SVG brand mark generator |
 | `templates/` | Copy-paste starter templates |
 | `showcase/` | Zero-bundler interactive reference catalogue |
@@ -77,7 +78,7 @@ Enforced automatically by `./check.sh` and [scripts/check-conformance.mjs](scrip
 
 - **Square geometry.** `--radius` is `0px`. No non-zero `border-radius` anywhere in the CSS.
 - **Tonal steps, not lines.** Depth moves from `--exo-well` to `--exo-ground` to `--exo-card` to `--exo-lift`. Cards drop outer borders and lift on hover; fields, tables, and canvases keep borders.
-- **One accent.** Lime (`--exo-lime`, `#cdf044`) marks the brand, the accent button, an active toggle thumb, a live readout, the bulk bar, the empty-state tile, and toast actions.
+- **One accent.** Lime (`--exo-lime`, `#cdf044`) marks the brand, the accent button, an active toggle thumb, a live readout, the bulk bar, the empty-state tile, and toast actions, and serves as an inverted-ink (`#131316`) full-bleed ground on top-level entry pages and handoff screens.
 - **Colour names subject; signals name state.** Panel tones (`amber`, `plum`, `moss`, `sky`, `sand`, `red`, `block`) identify subject matter. Signal, severity, outcome, sequential, and series colours are CVD-gated and must not be altered.
 - **Words in display, data in mono.** Instrument Sans (sentence case) for headings, controls, tabs, chips, and labels. IBM Plex Mono (tabular numerals) for identifiers, timestamps, table column heads, and readouts. Pixelify Sans for the wordmark only.
 - **Offline and air-gap safe.** Zero remote font imports (`fonts.googleapis.com` / `fonts.gstatic.com` forbidden).

@@ -163,7 +163,7 @@
       svg.append(el("text", { "data-viz-role": "tick", x: pl - 6, y: y + 3, "text-anchor": "end", "font-size": 8.5 }, lbl));
       svg.append(el("line", { x1: pl, y1: y, x2: w - 10, y2: y, stroke: "var(--hairline)" }));
       vals.forEach((v) => svg.append(el("rect", { x: pl + (v / 100) * cw - 2, y: y - 2, width: 4, height: 4, fill: "var(--ink-secondary)" })));
-      svg.append(el("line", { x1: pl + (med / 100) * cw, y1: y - 7, x2: pl + (med / 100) * cw, y2: y + 7, stroke: "var(--exo-lime)", "stroke-width": 2 }));
+      svg.append(el("line", { x1: pl + (med / 100) * cw, y1: y - 7, x2: pl + (med / 100) * cw, y2: y + 7, stroke: "var(--ink-primary)", "stroke-width": 2.5 }));
     });
     mount("ch-dotstrip", svg);
   })();

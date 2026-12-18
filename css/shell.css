@@ -34,6 +34,29 @@ main[data-app-stage] {
   background-position: 0 0;
   background-attachment: fixed;
 }
+.exo-top[data-contained="true"] {
+  position: relative;
+  z-index: 20;
+  background-image: none;
+  background-attachment: scroll;
+  border-bottom: 1px solid var(--hairline);
+}
+.exo-top[data-contained="true"] .exo-wrap {
+  max-width: 100%;
+  padding-inline: 20px;
+}
+.exo-top[data-contained="true"] .exo-panel {
+  max-width: calc(100% - 20px);
+}
+.exo-top-root {
+  position: relative;
+}
+.exo-top-slot {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
 
 .exo-brand-row {
   display: flex;
@@ -121,6 +144,10 @@ main[data-app-stage] {
 }
 
 /* Account block */
+.exo-account-wrap {
+  position: relative;
+  flex: none;
+}
 .exo-me {
   position: relative;
   display: grid;
@@ -242,6 +269,11 @@ main[data-app-stage] {
   position: relative;
   display: flex;
   flex-wrap: wrap;
+  align-items: stretch;
+}
+.exo-menu-foot {
+  margin-left: auto;
+  display: flex;
   align-items: stretch;
 }
 .exo-menu-item {
