@@ -1,14 +1,10 @@
 # Exosphere Design System
 
-Canonical UI design system for Heliosphere Security platforms. Extracted and refined from
-`heliosphere_command` into a standalone, framework-agnostic repository with zero runtime
-dependencies.
+Canonical UI design system for Heliosphere Security platforms.\
 
 Dark is the default theme (`:root`). Light is selected with `data-theme="light"`. Every rule also
 supports scoped `[data-design="exosphere"]` subtrees so legacy hosts can adopt Exosphere without
 global collisions.
-
-![Canonical design system screenshot](assets/showcase-screenshot.png)
 
 ## Quick Start
 
