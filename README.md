@@ -1,6 +1,6 @@
 # Exosphere Design System
 
-Canonical UI design system for Heliosphere Security platforms.\
+Canonical UI design system for Heliosphere Security platforms.
 
 Dark is the default theme (`:root`). Light is selected with `data-theme="light"`. Every rule also
 supports scoped `[data-design="exosphere"]` subtrees so legacy hosts can adopt Exosphere without
