@@ -57,6 +57,7 @@ export function MetricTile({
   sub,
   tone,
   hero = false,
+  trend,
   className,
 }: {
   label: string;
@@ -64,8 +65,10 @@ export function MetricTile({
   sub?: ReactNode;
   tone?: "live" | "warn" | "bad";
   hero?: boolean;
+  trend?: ReadonlyArray<number | null>;
   className?: string;
 }) {
+  const maxTrend = trend ? Math.max(...trend.filter((v): v is number => v !== null), 1) : 1;
   return (
     <div data-kit="metric-tile" data-tone={tone} className={className}>
       <span data-kit="metric-label">{label}</span>
@@ -73,6 +76,17 @@ export function MetricTile({
         {value}
       </span>
       {sub && <span data-kit="metric-sub">{sub}</span>}
+      {trend && trend.length > 0 && (
+        <div data-viz="trend-bars" className="exo-trend-bars" aria-hidden>
+          {trend.map((v, i) =>
+            v === null ? (
+              <span key={i} className="exo-trend-bar" data-missing="true" />
+            ) : (
+              <span key={i} className="exo-trend-bar" style={{ height: `${Math.max(10, (v / maxTrend) * 100)}%` }} />
+            ),
+          )}
+        </div>
+      )}
     </div>
   );
 }

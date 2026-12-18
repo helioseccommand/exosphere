@@ -44,13 +44,26 @@
       </div>
       <nav class="exo-menu-row" aria-label="Catalogue sections">
         <a href="#tokens" class="exo-menu-item">Tokens</a>
+        <a href="#gates" class="exo-menu-item">Gates</a>
         <a href="#tones" class="exo-menu-item">Tones</a>
-        <a href="#typography" class="exo-menu-item">Typography</a>
+        <a href="#typography" class="exo-menu-item">Type</a>
         <a href="#brand" class="exo-menu-item">Brand</a>
         <a href="#controls" class="exo-menu-item">Controls</a>
+        <a href="#tables" class="exo-menu-item">Tables</a>
         <a href="#overlays" class="exo-menu-item">Overlays</a>
+        <a href="#motion" class="exo-menu-item">Motion</a>
         <a href="#patterns" class="exo-menu-item">Patterns</a>
-        <a href="#viz" class="exo-menu-item">Visualisations</a>
+        <a href="#charts" class="exo-menu-item">Charts</a>
+        <a href="#distributions" class="exo-menu-item">Distributions</a>
+        <a href="#flows" class="exo-menu-item">Flows</a>
+        <a href="#security-graphs" class="exo-menu-item">Security graphs</a>
+        <a href="#workflows" class="exo-menu-item">Workflows</a>
+        <a href="#diagrams" class="exo-menu-item">Diagrams</a>
+        <a href="#maps" class="exo-menu-item">Maps</a>
+        <a href="#atmosphere" class="exo-menu-item">Atmosphere</a>
+        <a href="#replay" class="exo-menu-item">Replay</a>
+        <a href="#lineage" class="exo-menu-item">Lineage</a>
+        <a href="#wall" class="exo-menu-item">Wall</a>
         <a href="#icons" class="exo-menu-item">Icons</a>
         <a href="#paper" class="exo-menu-item">Paper</a>
       </nav>
@@ -79,10 +92,22 @@
 
     <section id="tokens" class="sc-section">
       <div class="sc-section-head">
-        <h2>Tokens and CVD-gated palettes</h2>
+        <h2>Tokens, spacing, and CVD-gated palettes</h2>
         <p>Live computed values from <code>tokens/tokens.css</code>. Switch theme or palette above to inspect.</p>
       </div>
       <div id="token-groups" class="sc-col"></div>
+      <section data-kit="panel">
+        <div data-panel-head><div data-kit="panel-label">Spacing scale (4px base)</div></div>
+        <div id="spacing-scale" class="sc-col" style="gap: 8px;"></div>
+      </section>
+    </section>
+
+    <section id="gates" class="sc-section">
+      <div class="sc-section-head">
+        <h2>Design gates (G1 - G10)</h2>
+        <p>Canonical surface rules from <code>spec/GATES.md</code>.</p>
+      </div>
+      <div id="gates-grid" class="sc-grid sc-grid-2"></div>
     </section>
 
     <section id="tones" class="sc-section">
@@ -411,45 +436,348 @@
       </div>
     </section>
 
-    <section id="viz" class="sc-section">
+    <section id="tables" class="sc-section">
       <div class="sc-section-head">
-        <h2>Visualisations</h2>
-        <p>Specimens styled via <code>data-viz</code> and <code>data-viz-role</code> using the active series palette.</p>
+        <h2>Density, tables, scroll, and surfaces</h2>
+        <p>Comfortable, compact, and dense table rhythms, placeholder rows, highlight marks, and reticle frame.</p>
+      </div>
+      <div class="sc-row">
+        <div data-kit="segmented" role="radiogroup" id="density-seg" aria-label="Table density">
+          <button type="button" role="radio" data-val="comfortable" aria-checked="true">Comfortable</button>
+          <button type="button" role="radio" data-val="compact" aria-checked="false">Compact</button>
+          <button type="button" role="radio" data-val="dense" aria-checked="false">Dense</button>
+        </div>
+        <span class="exo-new-pill">3 new items</span>
+      </div>
+      <div class="exo-table-wrap">
+        <table data-kit="table" data-density="comfortable" id="density-table">
+          <thead><tr><th>ID</th><th>Severity</th><th>Title</th><th>Asset</th><th>SLA</th></tr></thead>
+          <tbody>
+            <tr><td class="exo-mono">ALT-8841</td><td><span data-kit="chip" data-severity="critical">Critical</span></td><td>Cobalt Strike <mark class="exo-highlight">beacon</mark> C2 to 185.220.101.44</td><td class="exo-mono">DC01.CORP.LOCAL</td><td class="exo-mono">12m</td></tr>
+            <tr><td class="exo-mono">ALT-8842</td><td><span data-kit="chip" data-severity="high">High</span></td><td>Kerberoasting burst on service principal</td><td class="exo-mono">FIN-DB01</td><td class="exo-mono">44m</td></tr>
+            <tr><td class="exo-mono">ALT-8843</td><td><span data-kit="chip" data-severity="medium">Medium</span></td><td>TLS certificate approaching expiry threshold</td><td class="exo-mono">edge-gw-01</td><td class="exo-mono">11d</td></tr>
+          </tbody>
+        </table>
       </div>
       <div class="sc-grid sc-grid-3">
-        <section data-kit="panel" data-viz="bar-chart">
-          <div data-viz-role="title">Alerts by source</div>
-          <div data-viz-role="subtitle">Last 24 hours</div>
-          <svg viewBox="0 0 280 120" width="100%" height="120" style="margin-top: 8px;">
-            <line data-viz-role="grid" x1="28" y1="20" x2="270" y2="20" />
-            <line data-viz-role="grid" x1="28" y1="60" x2="270" y2="60" />
-            <line data-viz-role="axis" x1="28" y1="100" x2="270" y2="100" />
-            <rect data-viz-role="bar" x="44" y="28" width="28" height="72" fill="var(--viz-1)" />
-            <rect data-viz-role="bar" x="92" y="46" width="28" height="54" fill="var(--viz-2)" />
-            <rect data-viz-role="bar" x="140" y="64" width="28" height="36" fill="var(--viz-3)" />
-            <rect data-viz-role="bar" x="188" y="38" width="28" height="62" fill="var(--viz-4)" />
-            <rect data-viz-role="bar" x="236" y="74" width="28" height="26" fill="var(--viz-5)" />
-            <text data-viz-role="tick" x="4" y="24">100</text>
-            <text data-viz-role="tick" x="10" y="64">50</text>
-            <text data-viz-role="tick" x="16" y="104">0</text>
+        <section data-kit="panel">
+          <div data-panel-head><div data-kit="panel-label">Placeholder rows</div></div>
+          <div class="exo-placeholder-row"><span></span><span style="width:78%"></span><span style="width:60%"></span><span style="width:50%"></span></div>
+          <div class="exo-placeholder-row"><span></span><span style="width:64%"></span><span style="width:50%"></span><span style="width:40%"></span></div>
+        </section>
+        <section data-kit="panel">
+          <div data-panel-head><div data-kit="panel-label">Scroll region & edge fade</div></div>
+          <div class="exo-scroll-region exo-edge-fade" style="max-height: 110px; padding: 10px 12px; font-size: 12.5px; color: var(--ink-secondary);">
+            <p>01:12Z First beacon observed from 185.220.101.44.</p>
+            <p>02:02Z svc-backup authenticated via WinRM.</p>
+            <p>02:41Z DCSync executed against DC01.CORP.LOCAL.</p>
+            <p>03:26Z Host isolated by containment workflow.</p>
+            <p>03:31Z Evidence bundle archived and signed.</p>
+          </div>
+        </section>
+        <section data-kit="panel">
+          <div data-panel-head><div data-kit="panel-label">ReticleFrame (G3)</div></div>
+          <div style="padding-bottom: 22px;">
+            <div class="exo-reticle" style="width: 116px; height: 96px;">
+              <span class="exo-reticle-corner exo-reticle-tl"></span>
+              <span class="exo-reticle-corner exo-reticle-tr"></span>
+              <span class="exo-reticle-corner exo-reticle-bl"></span>
+              <span class="exo-reticle-corner exo-reticle-br"></span>
+              <span class="exo-mono" style="font-size: 12px; font-weight: 600;">DC01</span>
+              <span class="exo-reticle-label">DC01.CORP.LOCAL</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="motion" class="sc-section">
+      <div class="sc-section-head">
+        <h2>Motion and reduced-motion budget</h2>
+        <p>Four permitted infinite loops; everything else runs once on entry or state change and stops.</p>
+      </div>
+      <div class="sc-grid sc-grid-3">
+        <section data-kit="panel">
+          <div data-panel-head><div data-kit="panel-label">Tokens</div></div>
+          <div class="exo-mono" style="font-size: 12px; line-height: 1.9; color: var(--ink-secondary);">
+            <div>--dur-fast: 120ms</div>
+            <div>--dur-base: 180ms</div>
+            <div>--dur-enter: 220ms</div>
+            <div>--dur-exit: 140ms</div>
+            <div>--ease-decisive: (0.2, 0, 0, 1)</div>
+            <div>--ease-exit: (0.4, 0, 1, 1)</div>
+          </div>
+        </section>
+        <section data-kit="panel">
+          <div data-panel-head><div data-kit="panel-label">Four permitted loops</div></div>
+          <div class="exo-mono" style="font-size: 12px; line-height: 1.9; color: var(--ink-secondary);">
+            <div>1. exo-step (loading pixels)</div>
+            <div>2. exo-march (live map flow arc)</div>
+            <div>3. exo-emblem-wind (tail crest)</div>
+            <div>4. exo-emblem-blink (beacon)</div>
+          </div>
+        </section>
+        <section data-kit="panel">
+          <div data-panel-head><div data-kit="panel-label">Reduced motion variant</div></div>
+          <p class="sc-spec-note" style="margin-top: 0;">Under <code>prefers-reduced-motion: reduce</code>, animations collapse while status text and static marks remain truthful.</p>
+          <div style="margin-top: 10px; height: 4px; background: var(--signal-nominal);"></div>
+        </section>
+      </div>
+    </section>
+
+    <section id="charts" class="sc-section">
+      <div class="sc-section-head">
+        <h2>Charts — fundamentals</h2>
+        <p>Hand-rolled SVG charts backed by canonical tokens and the active series palette. Zero charting library.</p>
+      </div>
+      <div class="sc-grid sc-grid-3">
+        <section data-kit="panel">
+          <div data-panel-head><div data-kit="panel-label">Hero stat</div></div>
+          <div class="exo-hero-stat">
+            <span data-kit="metric-label">Alerts handled autonomously</span>
+            <div class="exo-hero-stat-row"><span data-kit="metric-figure" data-size="hero">4,203</span><span class="exo-hero-delta" data-good="true">+23%</span></div>
+            <span data-kit="metric-sub">trailing 90 days</span>
+            <div id="ch-hero-spark"></div>
+          </div>
+        </section>
+        <section data-kit="panel"><div data-panel-head><div data-kit="panel-label">Sparkline</div></div><div id="ch-sparkline"></div></section>
+        <section data-kit="panel"><div data-panel-head><div data-kit="panel-label">Bar meter</div></div><div id="ch-barmeter-src"></div></section>
+        <section data-kit="panel"><div data-panel-head><div data-kit="panel-label">Severity mix</div></div><div id="ch-barmeter-sev"></div></section>
+        <section data-kit="panel" style="grid-column: span 2;"><div data-panel-head><div data-kit="panel-label">Runs per day (stacked)</div></div><div id="ch-barchart"></div></section>
+        <section data-kit="panel"><div data-panel-head><div data-kit="panel-label">Histogram (SLA rule)</div></div><div id="ch-histogram"></div></section>
+        <section data-kit="panel"><div data-panel-head><div data-kit="panel-label">Dot plot (before → after)</div></div><div id="ch-dotplot"></div></section>
+        <section data-kit="panel"><div data-panel-head><div data-kit="panel-label">Dot strip (median tick)</div></div><div id="ch-dotstrip"></div></section>
+        <section data-kit="panel"><div data-panel-head><div data-kit="panel-label">Gauge (capped budget)</div></div><div id="ch-gauge"></div></section>
+        <section data-kit="panel"><div data-panel-head><div data-kit="panel-label">Ranked share bar</div></div><div id="ch-ranked"></div></section>
+        <section data-kit="panel"><div data-panel-head><div data-kit="panel-label">Sankey chart</div></div><div id="ch-sankey"></div></section>
+      </div>
+      <div class="sc-grid sc-grid-2">
+        <section data-kit="panel"><div data-panel-head><div data-kit="panel-label">Stacked area (by severity)</div></div><div id="ch-stacked-area"></div></section>
+        <section data-kit="panel"><div data-panel-head><div data-kit="panel-label">Time series (one measure)</div></div><div id="ch-timeseries"></div></section>
+      </div>
+      <div class="sc-grid sc-grid-3">
+        <section data-kit="panel">
+          <div data-panel-head><div data-kit="panel-label">Indicator list</div></div>
+          <div data-viz="indicator-list" class="exo-indicator-list">
+            <div data-viz-role="row" class="exo-indicator-row"><div><div class="exo-indicator-type">domain</div><div class="exo-indicator-val">cdn-metrics.example</div></div><span class="exo-indicator-count">41</span></div>
+            <div data-viz-role="row" class="exo-indicator-row"><div><div class="exo-indicator-type">sha256</div><div class="exo-indicator-val">9f2c…a17b</div></div><span class="exo-indicator-count">12</span></div>
+            <div data-viz-role="row" class="exo-indicator-row"><div><div class="exo-indicator-type">cve</div><div class="exo-indicator-val">CVE-2026-31337</div></div><span class="exo-indicator-count">6</span></div>
+          </div>
+        </section>
+        <section data-kit="panel">
+          <div data-panel-head><div data-kit="panel-label">Chart legend & absence</div></div>
+          <div class="sc-col">
+            <div data-kit="chart-legend">
+              <span style="display:inline-flex;align-items:center;gap:6px"><span data-viz-swatch style="background:var(--viz6-1)"></span>Endpoint</span>
+              <span style="display:inline-flex;align-items:center;gap:6px"><span data-viz-swatch style="background:var(--viz6-2)"></span>Identity</span>
+              <span style="display:inline-flex;align-items:center;gap:6px"><span data-viz-swatch style="background:var(--viz6-3)"></span>Org median</span>
+            </div>
+            <div class="exo-card-empty"><b>No trend yet</b><span>This agent has not run in the window.</span></div>
+          </div>
+        </section>
+        <section data-kit="panel">
+          <div data-panel-head><div data-kit="panel-label">DashboardGrid (12-col)</div></div>
+          <div data-board-grid class="exo-board-grid">
+            <article data-board-card="a" class="exo-board-card" style="grid-column: span 6;"><header class="exo-board-card-head"><span data-board-title>Alerts</span><span class="exo-board-card-grip">::</span></header><div class="exo-board-card-body"><span class="exo-mono" style="font-size:18px;font-weight:700">17</span></div></article>
+            <article data-board-card="b" class="exo-board-card" style="grid-column: span 6;"><header class="exo-board-card-head"><span data-board-title>Cases</span><span class="exo-board-card-grip">::</span></header><div class="exo-board-card-body"><span class="exo-mono" style="font-size:18px;font-weight:700">4</span></div></article>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="distributions" class="sc-section">
+      <div class="sc-section-head">
+        <h2>Distribution and correlation</h2>
+        <p>One series + baseline radar, area-scaled bubbles, ridgeline, candlestick, mosaic, membership matrix, and void-aware heatmaps.</p>
+      </div>
+      <div class="sc-grid sc-grid-3">
+        <section data-kit="panel"><div data-panel-head><div data-kit="panel-label">Radar chart</div></div><div id="ch-radar"></div></section>
+        <section data-kit="panel"><div data-panel-head><div data-kit="panel-label">Bubble chart</div></div><div id="ch-bubble"></div></section>
+        <section data-kit="panel"><div data-panel-head><div data-kit="panel-label">Ridgeline</div></div><div id="ch-ridgeline"></div></section>
+        <section data-kit="panel"><div data-panel-head><div data-kit="panel-label">Candlestick</div></div><div id="ch-candlestick"></div></section>
+        <section data-kit="panel"><div data-panel-head><div data-kit="panel-label">Mosaic</div></div><div id="ch-mosaic"></div></section>
+        <section data-kit="panel"><div data-panel-head><div data-kit="panel-label">Membership matrix</div></div><div id="ch-membership"></div></section>
+        <section data-kit="panel"><div data-panel-head><div data-kit="panel-label">Matrix heatmap (void diagonal)</div></div><div id="ch-matrix"></div></section>
+        <section data-kit="panel"><div data-panel-head><div data-kit="panel-label">Hour × day heatmap</div></div><div id="ch-hourday"></div></section>
+        <section data-kit="panel"><div data-panel-head><div data-kit="panel-label">Calendar heatmap (16 weeks)</div></div><div id="ch-calendar"></div></section>
+      </div>
+    </section>
+
+    <section id="flows" class="sc-section">
+      <div class="sc-section-head">
+        <h2>Flows and composition</h2>
+        <p>Chord (6-segment ceiling), sunburst (2 rings max, open hub), and horizontal kill-chain incident timeline.</p>
+      </div>
+      <div class="sc-grid sc-grid-3">
+        <section data-kit="panel"><div data-panel-head><div data-kit="panel-label">Chord chart</div></div><div id="ch-chord"></div></section>
+        <section data-kit="panel"><div data-panel-head><div data-kit="panel-label">Sunburst</div></div><div id="ch-sunburst"></div></section>
+        <section data-kit="panel"><div data-panel-head><div data-kit="panel-label">Incident timeline</div></div><div id="ch-incident-tl"></div></section>
+      </div>
+    </section>
+
+    <section id="security-graphs" class="sc-section">
+      <div class="sc-section-head">
+        <h2>Security-native graphs</h2>
+        <p>Shape carries principal kind in AttackPathMap; ProcessTree aligns an SVG square-cap rail with HTML rows.</p>
+      </div>
+      <section data-kit="panel">
+        <div data-panel-head><div><div data-kit="panel-label">AttackPathMap — paths to Tier 0</div><div data-panel-subtitle>Circle = user, square = computer, diamond = group. Select a path to highlight.</div></div></div>
+        <div id="attack-path-demo" class="exo-attack-wrap"></div>
+      </section>
+      <section data-kit="panel">
+        <div data-panel-head><div><div data-kit="panel-label">ProcessTree — detection lineage</div><div data-panel-subtitle>Triggering process is filled critical; ancestors are hollow; click any row to select.</div></div></div>
+        <div id="process-tree-demo" class="exo-ptree" data-viz="process-tree" role="tree"></div>
+      </section>
+    </section>
+
+    <section id="workflows" class="sc-section">
+      <div class="sc-section-head">
+        <h2>Workflow maps</h2>
+        <p>Directed automation canvas: 12px/96px grid, 240px nodes, 12px square ports, bezier wires, and condition branch plates. Click a node to inspect.</p>
+      </div>
+      <div id="workflow-map-demo" class="exo-wf-canvas" data-viz="workflow-canvas"></div>
+    </section>
+
+    <section id="diagrams" class="sc-section">
+      <div class="sc-section-head">
+        <h2>Diagram scaffolds</h2>
+        <p>Nine canonical arrangements drawn side-by-side in screen tokens (left) and fixed paper tokens (right).</p>
+      </div>
+      <div id="diagrams-grid" class="sc-grid sc-grid-3"></div>
+    </section>
+
+    <section id="maps" class="sc-section">
+      <div class="sc-section-head">
+        <h2>Maps (Natural Earth 1:110m)</h2>
+        <p>Offline dot-matrix land rendered directly from <code>src/core/naturalEarth.ts</code> across all four modes. Synthetic sample topology.</p>
+      </div>
+      <div class="sc-grid sc-grid-2">
+        <section data-kit="panel"><div data-panel-head><div data-kit="panel-label">Flow map</div></div><div id="map-flow" class="exo-map-wrap">Loading map…</div></section>
+        <section data-kit="panel"><div data-panel-head><div data-kit="panel-label">Missile map</div></div><div id="map-missile" class="exo-map-wrap">Loading map…</div></section>
+        <section data-kit="panel"><div data-panel-head><div data-kit="panel-label">Choropleth (TYO = null)</div></div><div id="map-choropleth" class="exo-map-wrap">Loading map…</div></section>
+        <section data-kit="panel"><div data-panel-head><div data-kit="panel-label">Bubble map (area = √n)</div></div><div id="map-bubble" class="exo-map-wrap">Loading map…</div></section>
+      </div>
+    </section>
+
+    <section id="atmosphere" class="sc-section">
+      <div class="sc-section-head">
+        <h2>Atmosphere</h2>
+        <p>Decoration never encodes. Empty states reuse system constellation geometry at 40% ink.</p>
+      </div>
+      <div class="sc-grid sc-grid-2">
+        <section data-kit="panel">
+          <div data-panel-head><div data-kit="panel-label">Ambient telemetry</div></div>
+          <svg data-viz="ambient-telemetry" viewBox="0 0 420 96" width="100%" height="96" style="border:1px solid var(--hairline);background:var(--surface-input)">
+            <polyline points="32,72 210,22 388,56" fill="none" stroke="var(--hairline-strong)" stroke-dasharray="3 4" />
+            <rect x="26" y="66" width="12" height="12" fill="var(--signal-nominal)" />
+            <rect x="204" y="16" width="12" height="12" fill="var(--ink-primary)" />
+            <rect x="382" y="50" width="12" height="12" fill="var(--exo-lime)" />
+            <text data-viz-role="tick" x="32" y="89" text-anchor="middle" font-size="9">EDGE</text>
+            <text data-viz-role="tick" x="210" y="12" text-anchor="middle" font-size="9">COLLECTOR</text>
+            <text data-viz-role="tick" x="388" y="76" text-anchor="middle" font-size="9">COMMAND</text>
           </svg>
         </section>
-
-        <section data-kit="panel" data-viz="sparkline">
-          <div data-viz-role="title">Ingest throughput</div>
-          <div data-viz-role="subtitle">Peak 14.8k EPS</div>
-          <svg viewBox="0 0 280 120" width="100%" height="120" style="margin-top: 8px;">
-            <line data-viz-role="grid" x1="0" y1="40" x2="280" y2="40" />
-            <line data-viz-role="grid" x1="0" y1="80" x2="280" y2="80" />
-            <polygon data-viz-role="area" points="0,110 0,84 40,72 80,78 120,48 160,54 200,32 240,42 280,26 280,110" fill="var(--viz-1)" />
-            <polyline data-viz-role="line" points="0,84 40,72 80,78 120,48 160,54 200,32 240,42 280,26" fill="none" stroke="var(--viz-1)" stroke-width="2" />
+        <section data-kit="panel" style="display:grid;place-items:center;">
+          <svg data-viz="constellation" width="96" height="96" viewBox="0 0 96 96" style="opacity:0.4">
+            <line x1="16" y1="22" x2="44" y2="14" stroke="var(--ink-primary)" stroke-dasharray="2 3" />
+            <line x1="44" y1="14" x2="78" y2="28" stroke="var(--ink-primary)" stroke-dasharray="2 3" />
+            <line x1="44" y1="14" x2="32" y2="54" stroke="var(--ink-primary)" stroke-dasharray="2 3" />
+            <line x1="32" y1="54" x2="62" y2="60" stroke="var(--ink-primary)" stroke-dasharray="2 3" />
+            <line x1="62" y1="60" x2="78" y2="28" stroke="var(--ink-primary)" stroke-dasharray="2 3" />
+            <rect x="14" y="20" width="4" height="4" fill="var(--ink-primary)" />
+            <rect x="42" y="12" width="4" height="4" fill="var(--ink-primary)" />
+            <rect x="76" y="26" width="4" height="4" fill="var(--ink-primary)" />
+            <rect x="30" y="52" width="4" height="4" fill="var(--ink-primary)" />
+            <rect x="60" y="58" width="4" height="4" fill="var(--ink-primary)" />
           </svg>
         </section>
+      </div>
+    </section>
 
-        <section data-kit="panel" data-viz="matrix-heatmap">
-          <div data-viz-role="title">Sequential ramp</div>
-          <div data-viz-role="subtitle">Four steps (--seq-1 to --seq-4)</div>
-          <svg viewBox="0 0 280 120" width="100%" height="120" style="margin-top: 8px;" id="demo-heatmap"></svg>
+    <section id="replay" class="sc-section">
+      <div class="sc-section-head">
+        <h2>Incident replay kit</h2>
+        <p>One shared scrubber clock drives AttackChain ignition, ActionStream caret, BlastRadius rings, PhaseGantt playhead, and VolumeBars.</p>
+      </div>
+      <div class="exo-transport" data-viz="replay-transport">
+        <div class="exo-transport-top">
+          <button type="button" data-kit="button" data-variant="primary" data-size="sm" id="rp-play">Play</button>
+          <span class="exo-transport-phase">LATERAL MOVEMENT</span>
+          <span class="exo-transport-counter" id="rp-counter">3,612 / 5,016 actions</span>
+        </div>
+        <div class="exo-transport-scrubber">
+          <input type="range" min="0" max="100" value="72" class="exo-transport-range" id="rp-range" aria-label="Replay scrubber" />
+        </div>
+      </div>
+      <div class="sc-grid sc-grid-2">
+        <section data-kit="panel"><div data-panel-head><div data-kit="panel-label">Attack chain</div></div><div id="rp-chain" class="exo-chain-wrap" data-viz="attack-chain"></div></section>
+        <section data-kit="panel">
+          <div data-panel-head><div data-kit="panel-label">Action stream & blast radius</div></div>
+          <div id="rp-stream" class="exo-stream" data-viz="action-stream"></div>
+          <div class="exo-blast" data-viz="blast-radius" style="margin-top:10px">
+            <div style="display:flex;justify-content:space-between;font-size:12px"><span class="exo-label">Blast radius</span><span class="exo-mono" id="rp-blast-count">3 of 4</span></div>
+            <div class="exo-blast-rings" id="rp-blast-rings">
+              <div data-viz-role="ring" data-state="reached"></div>
+              <div data-viz-role="ring" data-state="reached"></div>
+              <div data-viz-role="ring" data-state="reached"></div>
+              <div data-viz-role="ring" data-state="rest"></div>
+            </div>
+            <div class="exo-blast-labels"><span>CI / build</span><span>Registry</span><span>App tier</span><span>Tier 0</span></div>
+          </div>
+        </section>
+        <section data-kit="panel"><div data-panel-head><div data-kit="panel-label">Phase activity (Gantt)</div></div><div id="rp-gantt" class="exo-gantt" data-viz="phase-gantt"></div></section>
+        <section data-kit="panel"><div data-panel-head><div data-kit="panel-label">Actions per day (click to seek)</div></div><div id="rp-vol" class="exo-vol-grid" data-viz="volume-bars"></div></section>
+      </div>
+    </section>
+
+    <section id="lineage" class="sc-section">
+      <div class="sc-section-head">
+        <h2>Investigation lineage kit</h2>
+        <p>Every agent run is a branch, accepted findings merge, and rejected hypotheses remain visible as dashed tails.</p>
+      </div>
+      <div class="sc-grid sc-grid-2">
+        <section data-kit="panel">
+          <div data-panel-head><div data-kit="panel-label">Case graph</div></div>
+          <div id="case-graph-demo" class="exo-case-graph" data-viz="case-graph"></div>
+        </section>
+        <section data-kit="panel">
+          <div data-panel-head><div data-kit="panel-label">Worktree board</div></div>
+          <div data-viz="worktree-board">
+            <div class="exo-worktree-row"><span data-viz-role="swatch" style="background:var(--viz6-5)"></span><div style="flex:1"><div class="exo-mono" style="font-weight:600;font-size:12.5px">run/kerberoast-svc-sqlagent</div><div class="exo-worktree-meta">+3 / -0 · Credential theft across SQL estate</div></div><span class="exo-tag" data-tone="live">live</span></div>
+            <div class="exo-worktree-row"><span data-viz-role="swatch" style="background:var(--viz6-6)"></span><div style="flex:1"><div class="exo-mono" style="font-weight:600;font-size:12.5px">run/winrm-fin-db01</div><div class="exo-worktree-meta">+0 / -2 · Ruled out</div></div><span class="exo-tag" data-tone="bad">abandoned</span></div>
+            <div class="exo-worktree-row"><span data-viz-role="swatch" style="background:var(--viz6-2)"></span><div style="flex:1"><div class="exo-mono" style="font-weight:600;font-size:12.5px">run/dns-beacon-0300z</div><div class="exo-worktree-meta">+1 / -4 · Stalled</div></div><span class="exo-tag" data-tone="warn">stale</span></div>
+            <div class="exo-worktree-row"><span data-viz-role="swatch" style="background:var(--viz6-1)"></span><div style="flex:1"><div class="exo-mono" style="font-weight:600;font-size:12.5px">run/svc-account-sweep</div><div class="exo-worktree-meta">+2 / -0 · Password reuse sweep</div></div><span class="exo-tag" data-tone="ok">merged</span></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="wall" class="sc-section">
+      <div class="sc-section-head">
+        <h2>Wall telemetry</h2>
+        <p>Console as one card divided by dashed rules, dashed wire log, and raised needs-a-person cards.</p>
+      </div>
+      <div data-viz="wall-console" class="exo-wall-console-grid">
+        <div data-kit="metric-tile"><span data-kit="metric-label">Open alerts</span><span data-kit="metric-figure">17</span></div>
+        <div data-kit="metric-tile" data-tone="bad"><span data-kit="metric-label">Critical</span><span data-kit="metric-figure">1</span></div>
+        <div data-kit="metric-tile" data-tone="warn"><span data-kit="metric-label">Needs person</span><span data-kit="metric-figure">3</span></div>
+        <div data-kit="metric-tile" data-tone="live"><span data-kit="metric-label">Agents live</span><span data-kit="metric-figure">7</span></div>
+      </div>
+      <div class="sc-grid sc-grid-2">
+        <section data-kit="panel">
+          <div data-panel-head><div data-kit="panel-label">The wire</div></div>
+          <div data-viz="wire">
+            <div data-viz-role="row" style="display:flex;gap:10px;padding:6px 0;font:400 11.5px/1.35 var(--font-mono)"><span style="color:var(--ink-quiet)">20:41:02</span><span>ALT-8841 escalated to critical</span></div>
+            <div data-viz-role="row" style="display:flex;gap:10px;padding:6px 0;font:400 11.5px/1.35 var(--font-mono)"><span style="color:var(--ink-quiet)">20:41:09</span><span>triage-identity-01 started run-8821</span></div>
+            <div data-viz-role="row" style="display:flex;gap:10px;padding:6px 0;font:400 11.5px/1.35 var(--font-mono)"><span style="color:var(--ink-quiet)">20:42:18</span><span>4 evidence artifacts attached</span></div>
+          </div>
+        </section>
+        <section data-kit="panel">
+          <div data-panel-head><div data-kit="panel-label">Needs a person</div></div>
+          <div data-viz="needs-person">
+            <div data-viz-role="row" style="padding:8px 10px"><div style="font:600 13px/1.3 var(--font-grotesk)">Approve isolation of DC01.CORP.LOCAL</div><div class="exo-mono" style="font-size:11px;color:var(--ink-quiet)">run-8821 · waiting 4m</div></div>
+            <div data-viz-role="row" style="padding:8px 10px"><div style="font:600 13px/1.3 var(--font-grotesk)">Review draft intel bulletin #204</div><div class="exo-mono" style="font-size:11px;color:var(--ink-quiet)">intel-queue · waiting 19m</div></div>
+          </div>
         </section>
       </div>
     </section>
@@ -495,5 +823,7 @@
   <div class="sc-toast-rack" id="toast-rack" aria-live="polite"></div>
 
   <script src="./showcase.js"></script>
+  <script src="./showcase-charts.js"></script>
+  <script src="./showcase-complex.js"></script>
 </body>
 </html>

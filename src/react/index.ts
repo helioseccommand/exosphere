@@ -14,3 +14,60 @@ export { ExoBulkBar, ExoHiddenToggle, ExoLiveBar, ExoQueueCard } from "./Queue";
 export { ExoBox, ExoRecordFrame, type ExoCrumb } from "./RecordFrame";
 export { ExoCard, ExoCardList, ExoDetail, ExoFacts, ExoSplit } from "./SplitList";
 export { cx } from "./utils";
+export { CardEmpty, DashboardGrid, Highlight, NewItemsPill, PlaceholderRow, ScrollRegion, type DashboardCardSpec } from "./Surface";
+export { BarChart, BarMeter, ChartEmpty, ChartFrame, ChartLegend, DotPlot, DotStrip, Gauge, HeroStat, Histogram, IndicatorList, RankedShareBar, Sparkline, TimeSeriesChart } from "./Charts";
+export {
+  BubbleChart,
+  CalendarHeatmap,
+  Candlestick,
+  ChordChart,
+  IncidentTimeline,
+  MatrixHeatmap,
+  MembershipMatrix,
+  Mosaic,
+  RadarChart,
+  Ridgeline,
+  SankeyChart,
+  StackedAreaChart,
+  Sunburst,
+} from "./Distributions";
+export { DIAGRAM_SCAFFOLDS, DiagramScaffold, type DiagramTemplateKey } from "./Diagrams";
+export {
+  AttackPathMap,
+  ProcessTree,
+  ReticleFrame,
+  WorkflowMap,
+  type AttackPathEdge,
+  type AttackPathRecord,
+  type ProcessNode,
+  type WorkflowEdgeSpec,
+  type WorkflowNodeSpec,
+} from "./SecurityGraphs";
+export { WorldMap, type MapFlow, type MapSite, type MapSiteValue, type MapThreat, type WorldMapMode } from "./WorldMap";
+export {
+  ActionStream,
+  AttackChain,
+  BlastRadius,
+  PhaseGantt,
+  ReplayTransport,
+  VolumeBars,
+  type ActionStreamLine,
+  type ChainEdge,
+  type ChainNode,
+  type ChainZone,
+  type PhaseRow,
+  type ReplayEventTick,
+  type VolumeBar,
+} from "./Replay";
+export {
+  AmbientTelemetry,
+  CaseGraph,
+  Constellation,
+  NeedsPerson,
+  WallConsole,
+  Wire,
+  WorktreeBoard,
+  type LineageCommit,
+  type LineageLane,
+  type WorktreeRow,
+} from "./Lineage";

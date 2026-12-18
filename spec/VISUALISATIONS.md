@@ -25,6 +25,33 @@ the drawing without altering semantic colour encodings.
   colours appear as 10px square swatches, never left-edge accent rails.
 - **Wall telemetry (`wall-console`, `wire`, `needs-person`):** Console is one card divided by
   dashed rules; wire rows divide on dashed rules; attention items render as raised cards.
+- **Fundamental charts:** `HeroStat`, `Sparkline`, `BarMeter`, `BarChart` (stacked), `Histogram`
+  (with optional dashed SLA rule), `DotPlot` (hollow before, filled after), `DotStrip` (every
+  observation + lime median tick), `Gauge` (capped quantities only, no needles), `RankedShareBar`
+  (pie replacement), `SankeyChart` (hue handoff at stage boundary), `StackedAreaChart` (max 4 bands,
+  critical anchored on the axis), `TimeSeriesChart` (one measure per axis), and `IndicatorList`.
+- **Distribution and correlation:** `RadarChart` (one series + optional baseline + printed composite),
+  `BubbleChart` (area scales by square root of value), `Ridgeline` (overlapping 14-16% fill ordered
+  by meaning), `Candlestick` (the sole chart allowed both signal hues for open/close direction),
+  `Mosaic` (variable column width x share height), `MembershipMatrix` (Venn replacement with printed
+  intersection counts), `MatrixHeatmap` (square co-occurrence voids the diagonal as N/A, never zero),
+  and `CalendarHeatmap` (`null` collection outages render as dashed void).
+- **Flows and composition:** `ChordChart` (ceiling of 6 segments; ribbons inherit origin ink),
+  `Sunburst` (max 2 rings; open hub carries the total), `IncidentTimeline` (horizontal kill-chain
+  band with a single filled detonation marker).
+- **AttackPathMap (`attack-path-map`):** Ranked columns, cubic bezier edges labelled with the abused
+  right. Principal kind is encoded by shape (circle = user, square = computer, diamond = group) so
+  paths remain legible without colour.
+- **ProcessTree (`process-tree`):** SVG square-cap rail sharing exact row height with HTML rows.
+  Triggering process carries the critical fill; ancestors are hollow; command lines middle-elide so
+  the executable and tail survive.
+- **WorldMap modes:** `flow` (dashed steel arcs, width = volume, one live marching arc), `missile`
+  (solid confirmed / dashed attempted threat arcs), `choropleth` (equal-size tiles on `--seq-1..4`,
+  `null` as dashed outline), and `bubble` (area-scaled square marks over outline tiles). Backed by
+  offline Natural Earth 1:110m geometry (`src/core/naturalEarth.ts`).
+- **Diagram scaffolds (`diagram-scaffold`):** Nine canonical layouts (`flow_chart`,
+  `timeline_horizontal`, `timeline_vertical`, `swimlanes`, `phase_band`, `matrix_grid`, `map_frame`,
+  `two_column`, `dependency_graph`) rendered identically for screen tokens and fixed paper tokens.
 
 ## CVD-Gated Palettes
 

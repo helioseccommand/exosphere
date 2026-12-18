@@ -7,6 +7,8 @@ cd "$ROOT"
 node scripts/gen-tokens-css.mjs --check
 node scripts/check-conformance.mjs
 node --check showcase/showcase.js
+node --check showcase/showcase-charts.js
+node --check showcase/showcase-complex.js
 
 if [ -x "./node_modules/.bin/tsc" ]; then
   ./node_modules/.bin/tsc --noEmit

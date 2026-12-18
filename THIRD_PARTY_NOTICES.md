@@ -17,6 +17,11 @@ page views to third-party font hosts.
 The `OFL-1.1` font files are bundled under their own license terms, independent of the repository's
 `GPL-3.0-only` code license.
 
+## Geographic Data
+
+- **Natural Earth 1:110m Cultural Vectors** (`src/core/naturalEarth.ts`): Public Domain
+  (`naturalearthdata.com`), pre-projected to Natural Earth 1 so maps require no runtime network calls.
+
 ## Optional Build / Tooling References
 
 - `scripts/gen-exosphere-mark.py` uses `fonttools` (MIT) and `brotli` (MIT) when regenerating SVG

@@ -8,6 +8,8 @@ Dark is the default theme (`:root`). Light is selected with `data-theme="light"`
 supports scoped `[data-design="exosphere"]` subtrees so legacy hosts can adopt Exosphere without
 global collisions.
 
+![Canonical design system screenshot](assets/showcase-screenshot.png)
+
 ## Quick Start
 
 ### Static HTML / CSS (no bundler)
@@ -31,8 +33,9 @@ Import `css/exosphere.css` for the full system, or pick only the layers you need
 3. `css/shell.css` - top bar, brand row, wordmark, top navigation menu, attached warm panel, page column, footer
 4. `css/patterns.css` - module masthead/readouts, split list-and-reader, record frame, work queues, tonal steps
 5. `css/viz.css` - charts, sparklines, gauges, maps, security graphs, replay, lineage, and wall telemetry keyed on `data-viz`
-6. `css/emblem.css` - animated pixel emblem assembly and signed-out status hooks
-7. `css/paper.css` - scoped `.doc-paper` palette for print/export documents
+6. `css/graphs.css` - workflow maps, attack path maps, process trees, reticle frame, replay/lineage layouts, dashboard grid, and surface helpers
+7. `css/emblem.css` - animated pixel emblem assembly and signed-out status hooks
+8. `css/paper.css` - scoped `.doc-paper` palette for print/export documents
 
 ### TypeScript and React 19 primitives
 
@@ -56,14 +59,14 @@ python3 -m http.server 8080
 
 | Path | Contents |
 | --- | --- |
-| `spec/` | Canonical specification (`EXOSPHERE.md`, `ELEMENTS.md`, `VISUALISATIONS.md`, `DASHBOARDS.md`, `BRAND.md`) |
+| `spec/` | Canonical specification (`EXOSPHERE.md`, `GATES.md`, `ELEMENTS.md`, `VISUALISATIONS.md`, `WORKFLOWS.md`, `DASHBOARDS.md`, `BRAND.md`) |
 | `tokens/` | `tokens.json` (single source of truth) and generated `tokens.css` |
 | `fonts/` | Self-hosted `OFL-1.1` WOFF2 fonts (Instrument Sans, Pixelify Sans, IBM Plex) and `fonts.css` |
 | `css/` | Modular, standalone CSS layers with zero Tailwind or external dependency |
 | `assets/` | Brand mark SVGs, wordmark lockups, and favicon |
-| `src/core/` | Theme helpers, dot-field geometry/painter, canonical element/viz maps, emblem geometry |
+| `src/core/` | Theme helpers, dot-field painter, Natural Earth 1:110m map geometry, workflow metadata, chart scale helpers, canonical maps, emblem geometry |
 | `src/icons/` | 273 8x8 UI pixel glyphs, 16 shell glyphs, 26 domain glyphs, and 6 state badges |
-| `src/react/` | Standalone React 19 UI primitives and pattern frames |
+| `src/react/` | Standalone React 19 UI primitives, pattern frames, chart/distribution/flow kit, workflow & security graphs, 4-mode world map, replay & lineage kits, diagram scaffolds |
 | `scripts/` | Token CSS generator, conformance gate, and SVG brand mark generator |
 | `templates/` | Copy-paste starter templates |
 | `showcase/` | Zero-bundler interactive reference catalogue |
@@ -99,9 +102,14 @@ To regenerate the SVG brand marks and `src/core/emblemGeometry.ts`:
 python3 -m venv /tmp/fonts && /tmp/fonts/bin/pip install fonttools==4.55.3 brotli==1.1.0
 /tmp/fonts/bin/python scripts/gen-exosphere-mark.py
 ```
+# Screenshots
+
+## Dark Mode
+![Dark mode screenshot](assets/showcase-dark.png)
+## Light Mode
+![Light mode screenshot](assets/showcase_light.png)
 
 ## License and Trademarks
-
 Code is licensed under `GPL-3.0-only` ([LICENSE](LICENSE)). Bundled fonts are licensed under
 `OFL-1.1` ([THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)). Brand names, emblems, and wordmarks
 are reserved under [TRADEMARKS.md](TRADEMARKS.md).

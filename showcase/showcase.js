@@ -171,18 +171,7 @@
     toneGrid.append(sec);
   });
 
-  // Heatmap specimen
-  const heatmap = document.getElementById("demo-heatmap");
-  const levels = [1, 2, 1, 3, 4, 3, 2, 1, 1, 3, 4, 4, 2, 1, 2, 3, 2, 1, 2, 4, 3, 2, 3, 4, 1, 2, 3, 2];
-  levels.forEach((lvl, i) => {
-    const r = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-    r.setAttribute("x", String((i % 7) * 40));
-    r.setAttribute("y", String(Math.floor(i / 7) * 28));
-    r.setAttribute("width", "38");
-    r.setAttribute("height", "26");
-    r.setAttribute("fill", "var(--seq-" + lvl + ")");
-    heatmap.append(r);
-  });
+  // Heatmap specimen (rendered by showcase-charts.js)
 
   // Interactive tabs, segmented, toggle
   document.getElementById("demo-tabs").addEventListener("click", (e) => {

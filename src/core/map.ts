@@ -118,8 +118,10 @@ export const VIZ_KINDS = [
   "volume-bars",
   "wall-console",
   "wire",
+  "workflow-canvas",
   "worktree-board",
   "world-map",
+  "diagram-scaffold",
 ] as const;
 export type VizKind = (typeof VIZ_KINDS)[number];
 
