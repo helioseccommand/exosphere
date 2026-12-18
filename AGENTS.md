@@ -17,6 +17,9 @@ This repository is the canonical, authoritative source of truth for the Exospher
    `node scripts/gen-tokens-css.mjs`.
 2. **Never break the zero-radius lock.** Do not introduce non-zero `border-radius`, glassmorphism,
    or decorative gradients (the attached warm menu panel gradient is the sole exception).
+3. **Never add accented borders to cards, heros, or containers.**
+4. **Never add target indicators outside of security native telemetry containers and objects.**
+5. **Avoid using pills or tags unnessecarily**; use them sparingly and use appropriate color schemas (e.g. severity)
 3. **Never alter CVD-gated colours** (signal, severity, outcome, sequential, SPECTRUM, PRISM, FLARE)
    or the nine export paper tokens without re-verifying CIEDE2000 separation and updating downstream
    exporters together.
@@ -30,4 +33,4 @@ This repository is the canonical, authoritative source of truth for the Exospher
 8. **Never edit generated brand assets by hand.** Edit `scripts/gen-exosphere-mark.py` and run it.
 9. **Never fabricate a dashboard.** Do not add dashboard cards, widgets, or metrics on your own
    initiative; see [spec/DASHBOARDS.md](spec/DASHBOARDS.md).
-10. **Run `./check.sh` before finishing any change.** Every check must pass.
+10. **Run `./check.sh` before finishing any change.** All checks must pass.
