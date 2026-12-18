@@ -1,0 +1,267 @@
+/* Visualisations keyed on data-viz and data-viz-role.
+ * Colour encodings stay on CVD-gated tokens (SPECTRUM, PRISM, FLARE, signal, severity). */
+
+/* Rules and typography */
+[data-viz] [data-viz-role="grid"] {
+  stroke: var(--exo-rule);
+  stroke-dasharray: 2 4;
+}
+[data-viz] [data-viz-role="axis"] {
+  stroke: var(--hairline-strong);
+}
+[data-viz] [data-viz-role="label"] {
+  font-family: var(--font-grotesk);
+  font-size: calc(12px * var(--text-scale, 1));
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+[data-kit="chart-legend"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-family: var(--font-grotesk);
+  font-size: calc(12px * var(--text-scale, 1));
+}
+[data-viz-swatch] {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  flex: none;
+}
+[data-viz-role="title"] {
+  margin-bottom: 8px;
+  color: var(--ink-primary);
+  font-family: var(--font-grotesk);
+  font-size: calc(16px * var(--text-scale, 1));
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+[data-viz-role="subtitle"],
+[data-viz-role="legend"] {
+  color: var(--ink-quiet);
+  font-family: var(--font-grotesk);
+  font-size: calc(12px * var(--text-scale, 1));
+  font-weight: 400;
+}
+[data-viz-frame] {
+  border-color: transparent;
+  background: transparent;
+}
+[data-viz] :is([data-viz-role="tick"], [data-viz-role="value"], [data-viz-role="end"]) {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+[data-viz] text[data-viz-role="tick"] {
+  fill: var(--ink-quiet);
+  font-size: 11px;
+}
+[data-viz] :is([data-viz-role="value"], [data-viz-role="end"]) {
+  font-weight: 600;
+}
+[data-viz] [data-viz-role="column"] {
+  fill: var(--ink-secondary);
+  font-family: var(--font-grotesk);
+  font-size: calc(11px * var(--text-scale, 1));
+  font-weight: 600;
+}
+
+/* Once-on-enter mark animations */
+[data-viz] [data-viz-role="bar"],
+[data-viz="histogram"] rect[data-bin] {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: exo-rise-y 640ms var(--ease-decisive) both;
+}
+[data-viz][data-orientation="horizontal"] [data-viz-role="bar"] {
+  transform-origin: 0 50%;
+  animation-name: exo-rise-x;
+}
+[data-viz] [data-viz-role="line"] {
+  animation: exo-draw 900ms var(--ease-decisive) both;
+}
+[data-viz] [data-viz-role="area"] {
+  animation: exo-fade 900ms var(--ease-decisive) both;
+}
+[data-viz="sparkline"] [data-viz-role="area"] {
+  fill-opacity: 0.14;
+}
+[data-viz] [data-viz-role="point"],
+[data-viz="sankey"] :is([data-viz-role="node"], [data-viz-role="link"]) {
+  animation: exo-fade 900ms var(--ease-decisive) both;
+}
+
+@keyframes exo-rise-y { from { transform: scaleY(0); } }
+@keyframes exo-rise-x { from { transform: scaleX(0); } }
+@keyframes exo-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(-20px -20px -20px -20px); } }
+@keyframes exo-fade { from { opacity: 0; } }
+
+/* Gauge */
+[data-viz="gauge"] [data-viz-role="track"] {
+  stroke: var(--hairline-strong);
+  stroke-dasharray: 2 3;
+}
+[data-viz="gauge"] [data-viz-role="arc"] {
+  stroke-linecap: butt;
+  animation: exo-draw 900ms var(--ease-decisive) both;
+}
+
+/* Heatmaps and mosaic */
+:is([data-viz="matrix-heatmap"], [data-viz="calendar-heatmap"], [data-viz="mosaic"]) rect {
+  stroke: var(--surface-panel);
+  stroke-width: 2px;
+}
+
+/* Maps */
+[data-viz="world-map"] {
+  --exo-land-dot: color-mix(in srgb, var(--ink-quiet) 55%, transparent);
+}
+[data-viz="world-map"] [data-sea] { fill: transparent; }
+[data-viz="world-map"] [data-viz-role="land"] {
+  fill: var(--exo-land-dots, var(--exo-land-dot));
+  stroke: none;
+}
+[data-viz="world-map"] :is([data-viz-role="land-hatch"], [data-viz-role="graticule"], [data-viz-role="boundary"]) {
+  display: none;
+}
+[data-viz="world-map"] [data-flow][data-viz-role="arc"] {
+  stroke-dasharray: 3 3;
+  stroke-linecap: butt;
+}
+[data-viz="world-map"] [data-flow][data-viz-role="arc"][data-live="true"] {
+  animation: exo-march 900ms linear infinite;
+}
+@keyframes exo-march { to { stroke-dashoffset: -6; } }
+
+/* Attack chain and security graphs */
+[data-viz="attack-chain"] [data-viz-role="node"][data-state="candidate"] {
+  background: repeating-linear-gradient(135deg, transparent 0 3px, var(--hairline) 3px 4.5px), var(--surface-panel);
+  box-shadow: inset 0 0 0 1px var(--hairline-strong);
+}
+[data-viz="attack-chain"] [data-viz-role="node"]:is([data-state="ignited"], [data-state="current"]) {
+  background: var(--sev-critical-ink);
+  color: var(--surface-panel);
+}
+[data-viz="attack-chain"] [data-viz-role="node"][data-state="current"] {
+  box-shadow: 0 0 0 3px var(--surface-panel), 0 0 0 4px var(--sev-critical-ink);
+}
+[data-viz="attack-chain"] [data-viz-role="edge-tag"] {
+  background: var(--surface-panel);
+}
+[data-viz="attack-path-map"] [data-viz-role="node"] { background: var(--surface-panel); }
+[data-viz="attack-path-map"] [data-viz-role="node"][data-state="lit"] {
+  background: var(--sev-critical-ink);
+  color: var(--surface-panel);
+}
+[data-viz="process-tree"] path { stroke-linecap: square; }
+:is([data-viz="ad-graph"], [data-viz="attack-paths-graph"]) {
+  background-image: radial-gradient(var(--hairline-strong) 1px, transparent 1.3px);
+  background-size: 24px 24px;
+}
+
+/* Replay kit */
+[data-viz="phase-gantt"] [data-viz-role="track"] { background: var(--surface-raised); }
+[data-viz="phase-gantt"] [data-viz-role="span"][data-state="past"] {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--ink-secondary);
+}
+[data-viz="phase-gantt"] [data-viz-role="span"][data-state="active"] { background: var(--ink-primary); }
+[data-viz="phase-gantt"] [data-viz-role="playhead"] { width: 2px; background: var(--ink-primary); }
+
+[data-viz="volume-bars"] [data-viz-role="bar"][data-state="past"] {
+  background: color-mix(in srgb, var(--ink-primary) 72%, transparent);
+}
+[data-viz="volume-bars"] [data-viz-role="bar"][data-state="future"] {
+  background: repeating-linear-gradient(135deg, transparent 0 3px, var(--hairline-strong) 3px 4.5px);
+  box-shadow: inset 0 0 0 1px var(--hairline-strong);
+}
+
+[data-viz="blast-radius"] [data-viz-role="ring"] { height: 10px; }
+[data-viz="blast-radius"] [data-viz-role="ring"][data-state="reached"] { background: var(--sev-critical-ink); }
+[data-viz="blast-radius"] [data-viz-role="ring"][data-state="rest"] {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--hairline-strong);
+}
+
+[data-viz="action-stream"] { display: flex; flex-direction: column; }
+[data-viz="action-stream"] [data-viz-role="row"] { border-bottom: 1px dashed var(--exo-rule); }
+[data-viz="action-stream"] [data-viz-role="row"][data-state="current"] {
+  background: var(--ink-primary);
+  color: var(--surface-panel);
+  border-bottom-color: transparent;
+}
+
+[data-viz="replay-transport"] [data-viz-role="track"] {
+  height: 8px;
+  background: var(--surface-raised);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+[data-viz="replay-transport"] [data-viz-role="progress"] { background: var(--ink-primary); }
+[data-viz="replay-transport"] [data-viz-role="knob"] {
+  border-color: var(--ink-primary);
+  background: var(--surface-panel);
+  box-shadow: inset 0 0 0 3px var(--surface-panel), inset 0 0 0 9px var(--ink-primary);
+}
+
+/* Lineage */
+[data-viz="case-graph"] [data-viz-role="edge"] { stroke-linecap: square; }
+[data-viz="worktree-board"] [data-viz-role="swatch"] { width: 10px; height: 10px; }
+
+/* Wall telemetry */
+[data-viz="wall-console"] {
+  display: grid;
+  border: 1px solid color-mix(in srgb, var(--hairline) 70%, transparent);
+  background: var(--surface-panel);
+}
+[data-viz="wall-console"] > [data-kit="metric-tile"] {
+  border: 0;
+  border-right: 1px dashed var(--exo-rule);
+  border-bottom: 1px dashed var(--exo-rule);
+  background: transparent;
+}
+[data-viz="wire"] [data-viz-role="row"],
+[data-viz="indicator-list"] [data-viz-role="row"] {
+  border-bottom: 1px dashed var(--exo-rule);
+  background: transparent;
+}
+[data-viz="needs-person"] {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+}
+[data-viz="needs-person"] > [data-viz-role="row"] {
+  border: 0;
+  background: var(--surface-raised);
+}
+
+/* Meters and timing */
+[data-viz="bar-meter"] [data-viz-role="track"] {
+  height: 14px;
+  background: var(--surface-raised);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+[data-viz="bar-meter"] [data-viz-role="bar"] {
+  transform-origin: 0 50%;
+  animation-name: exo-rise-x;
+}
+[data-viz="tile-meter"] [data-viz-role="track"] {
+  height: 6px;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+[data-viz="step-timing"] {
+  height: 10px;
+  background: var(--surface-raised);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+[data-viz="step-timing"] [data-viz-role="bar"][data-state="queued"] {
+  background: repeating-linear-gradient(135deg, var(--hairline-strong) 0 3px, transparent 3px 6px);
+}
+[data-viz="tally-strip"] { height: 10px; }
+
+[data-viz="critical-path"] [data-viz-role="node"] { font-family: var(--font-grotesk); }
+[data-viz="critical-path"] [data-viz-role="node"][aria-pressed="true"] {
+  background: var(--ink-primary);
+  color: var(--surface-panel);
+}

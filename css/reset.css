@@ -1,0 +1,161 @@
+/* Base ground, typography defaults, zero-radius lock, focus ring, and motion budget. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  background-color: var(--exo-ground);
+  color: var(--ink-primary);
+}
+
+html {
+  font-family: var(--font-grotesk);
+  text-rendering: optimizeLegibility;
+  scroll-padding-top: var(--app-chrome-h, 0px);
+}
+
+body {
+  position: relative;
+  font: var(--type-body);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fixed viewport dot-field layer painted by ExoField into --exo-field on <html>. */
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  content: "";
+  pointer-events: none;
+  background-color: var(--exo-ground);
+  background-image: var(--exo-field, none);
+  background-size: var(--exo-field-size, auto);
+  background-repeat: no-repeat;
+  background-position: 0 0;
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
+}
+
+h1, h2, h3, h4, h5, h6, p, dl, dt, dd, ul, ol, figure {
+  margin: 0;
+}
+
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgb(var(--accent-deep) / 0.3);
+  color: var(--ink-primary);
+}
+
+.exo-focus:focus-visible,
+:where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 1px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Zero-radius and flat-surface invariants. */
+:where(.rounded),
+[class*="rounded-"] {
+  border-radius: 0 !important;
+}
+
+[class*="backdrop-blur"] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+.exo-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Scoped subtrees hosted inside another design system. */
+[data-design="exosphere"]:not(html) {
+  color: var(--ink-primary);
+  font-family: var(--font-grotesk);
+}
+
+/* Text-scale exemption for fixed chrome; popovers restore the user's scale. */
+[data-text-scale-exempt] {
+  --text-scale: 1;
+}
+[data-text-scale-exempt] :is([data-kit="popover"], [data-kit="select-menu"], [data-kit="date-panel"], .exo-menu-surface) {
+  --text-scale: var(--text-scale-user, 1);
+}
+
+/* Compact density under 1200px viewport height (1080p/1200p laptops and monitors). */
+@media (max-height: 1199px) {
+  :root,
+  [data-design="exosphere"] {
+    --type-display: 600 calc(30px * var(--text-scale, 1))/1.08 var(--font-grotesk);
+  }
+}
+
+@media (max-width: 1279px) {
+  :root,
+  [data-design="exosphere"] {
+    --exo-shell-max: calc(100vw - 24px);
+  }
+}
+
+@media (max-width: 767px) {
+  :root,
+  [data-design="exosphere"] {
+    --exo-rail: 6px;
+  }
+}
+
+/* Global reduced-motion contract. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Exosphere Design System — Reference Catalogue</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon-exosphere.svg" />
+  <script>
+    (function () {
+      var d = document.documentElement, t = "dark";
+      try { if (localStorage.getItem("exosphere.theme") === "light") t = "light"; } catch (e) {}
+      d.classList.toggle("dark", t === "dark");
+      d.dataset.theme = t;
+      d.style.colorScheme = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="../fonts/fonts.css" />
+  <link rel="stylesheet" href="../tokens/tokens.css" />
+  <link rel="stylesheet" href="../css/exosphere.css" />
+  <link rel="stylesheet" href="./showcase.css" />
+</head>
+<body>
+  <header class="exo-top">
+    <div class="exo-wrap">
+      <div class="exo-brand-row">
+        <a href="#top" class="exo-brand">
+          <img src="../assets/icons/favicon-exosphere.svg" alt="" width="28" height="28" />
+          <span class="exo-wordmark">
+            <span style="font: 600 20px/1 var(--font-pixel); letter-spacing: 0;">exosphere</span>
+            <span class="exo-wordmark-tag">Heliosphere Security</span>
+          </span>
+          <span class="exo-version">v1.0.0</span>
+        </a>
+        <div class="exo-actions">
+          <label class="exo-sr-only" for="palette-select">Series palette</label>
+          <select id="palette-select" data-kit="select" style="width: auto; height: 38px; padding-block: 0;">
+            <option value="spectrum">Palette: SPECTRUM</option>
+            <option value="prism">Palette: PRISM</option>
+            <option value="flare">Palette: FLARE</option>
+          </select>
+          <button type="button" data-bar-action="field" id="toggle-field" aria-pressed="true">Field: on</button>
+          <button type="button" data-bar-action="theme" id="toggle-theme">Theme: dark</button>
+        </div>
+      </div>
+      <nav class="exo-menu-row" aria-label="Catalogue sections">
+        <a href="#tokens" class="exo-menu-item">Tokens</a>
+        <a href="#tones" class="exo-menu-item">Tones</a>
+        <a href="#typography" class="exo-menu-item">Typography</a>
+        <a href="#brand" class="exo-menu-item">Brand</a>
+        <a href="#controls" class="exo-menu-item">Controls</a>
+        <a href="#overlays" class="exo-menu-item">Overlays</a>
+        <a href="#patterns" class="exo-menu-item">Patterns</a>
+        <a href="#viz" class="exo-menu-item">Visualisations</a>
+        <a href="#icons" class="exo-menu-item">Icons</a>
+        <a href="#paper" class="exo-menu-item">Paper</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="exo-wrap sc-main" data-app-stage>
+    <header data-kit="page-header">
+      <div data-kit="page-header-row">
+        <div>
+          <div data-kit="page-header-title">
+            <h1>Exosphere design system</h1>
+            <span data-kit="chip">Canonical · v1.0.0</span>
+          </div>
+          <p data-kit="page-header-desc">
+            Square geometry, tonal steps over a single dot-field ground, one lime accent, display type for words,
+            tabular mono for data, and CVD-gated semantic colours. Served directly with zero bundler.
+          </p>
+        </div>
+        <div data-kit="page-header-actions">
+          <button type="button" data-kit="button" data-variant="ghost" id="btn-toast-demo">Trigger toast</button>
+          <button type="button" data-kit="button" data-variant="accent" id="btn-dialog-demo">Open dialog</button>
+        </div>
+      </div>
+    </header>
+
+    <section id="tokens" class="sc-section">
+      <div class="sc-section-head">
+        <h2>Tokens and CVD-gated palettes</h2>
+        <p>Live computed values from <code>tokens/tokens.css</code>. Switch theme or palette above to inspect.</p>
+      </div>
+      <div id="token-groups" class="sc-col"></div>
+    </section>
+
+    <section id="tones" class="sc-section">
+      <div class="sc-section-head">
+        <h2>Panel tones</h2>
+        <p>Tones name the subject, never the state. Every ink holds WCAG AA (4.5:1) against its block.</p>
+      </div>
+      <div class="sc-grid sc-grid-4" id="tone-grid"></div>
+    </section>
+
+    <section id="typography" class="sc-section">
+      <div class="sc-section-head">
+        <h2>Typography</h2>
+        <p>Instrument Sans for words, IBM Plex Mono for data, Pixelify Sans for the wordmark only.</p>
+      </div>
+      <section data-kit="panel">
+        <div class="sc-type-row">
+          <code class="exo-label">--type-display</code>
+          <span style="font: var(--type-display); letter-spacing: -0.03em;">Security operations</span>
+        </div>
+        <div class="sc-type-row">
+          <code class="exo-label">--type-panel-title</code>
+          <span style="font: var(--type-panel-title);">Active escalations</span>
+        </div>
+        <div class="sc-type-row">
+          <code class="exo-label">--type-body</code>
+          <span style="font: var(--type-body);">Operators review correlated telemetry, approve agent actions, and export findings without leaving the console.</span>
+        </div>
+        <div class="sc-type-row">
+          <code class="exo-label">--type-label</code>
+          <span class="exo-label">Severity · Source · First seen · Owner</span>
+        </div>
+        <div class="sc-type-row">
+          <code class="exo-label">--type-telemetry</code>
+          <span style="font: var(--type-telemetry);">2026-12-17T20:44:06Z  10.24.8.14  sha256:9f86d081884c</span>
+        </div>
+        <div class="sc-type-row">
+          <code class="exo-label">--type-numeric-large</code>
+          <span style="font: var(--type-numeric-large);">1,482,903  /  99.94%</span>
+        </div>
+        <div class="sc-type-row" style="border-bottom: 0;">
+          <code class="exo-label">--font-pixel</code>
+          <span style="font: 600 28px/1 var(--font-pixel);">command</span>
+        </div>
+      </section>
+    </section>
+
+    <section id="brand" class="sc-section">
+      <div class="sc-section-head">
+        <h2>Brand marks</h2>
+        <p>Generated by <code>scripts/gen-exosphere-mark.py</code> on an 8-unit pixel grid.</p>
+      </div>
+      <div class="sc-grid sc-grid-3">
+        <div class="sc-brand-tile sc-brand-dark"><img src="../assets/icons/icon-exosphere.svg" alt="Dark icon" /></div>
+        <div class="sc-brand-tile sc-brand-light"><img src="../assets/icons/icon-exosphere-light.svg" alt="Light icon" /></div>
+        <div class="sc-brand-tile sc-brand-dark"><img src="../assets/icons/favicon-exosphere.svg" alt="Favicon" style="width: 64px; height: 64px;" /></div>
+      </div>
+      <div class="sc-grid sc-grid-2">
+        <div class="sc-brand-tile sc-brand-dark"><img src="../assets/wordmarks/wordmark-exosphere.svg" alt="Dark wordmark" /></div>
+        <div class="sc-brand-tile sc-brand-light"><img src="../assets/wordmarks/wordmark-exosphere-light.svg" alt="Light wordmark" /></div>
+      </div>
+    </section>
+
+    <section id="controls" class="sc-section">
+      <div class="sc-section-head">
+        <h2>Controls, chips, tiles, and forms</h2>
+        <p>All controls are keyed on <code>data-kit</code> attributes with zero border radius.</p>
+      </div>
+      <div class="sc-grid sc-grid-2">
+        <section data-kit="panel">
+          <div data-panel-head><div data-kit="panel-label">Buttons</div></div>
+          <div class="sc-col">
+            <div class="sc-row">
+              <button data-kit="button" data-variant="primary">Primary</button>
+              <button data-kit="button" data-variant="accent">Accent</button>
+              <button data-kit="button" data-variant="ghost">Ghost</button>
+              <button data-kit="button" data-variant="danger">Danger</button>
+              <button data-kit="button" data-variant="ghost" disabled>Disabled</button>
+            </div>
+            <div class="sc-row">
+              <button data-kit="button" data-variant="primary" data-size="sm">Small</button>
+              <button data-kit="button" data-variant="primary" data-size="md">Medium</button>
+              <button data-kit="button" data-variant="primary" data-size="lg">Large</button>
+            </div>
+          </div>
+        </section>
+
+        <section data-kit="panel">
+          <div data-panel-head><div data-kit="panel-label">Chips and severity glyphs</div></div>
+          <div class="sc-col">
+            <div class="sc-row">
+              <span data-kit="severity-glyph" data-severity="critical">C</span>
+              <span data-kit="severity-glyph" data-severity="high">H</span>
+              <span data-kit="severity-glyph" data-severity="medium">M</span>
+              <span data-kit="severity-glyph" data-severity="low">L</span>
+              <span data-kit="severity-glyph" data-severity="info">I</span>
+            </div>
+            <div class="sc-row">
+              <span data-kit="chip" data-severity="critical">Critical</span>
+              <span data-kit="chip" data-severity="high">High</span>
+              <span data-kit="chip" data-severity="medium">Medium</span>
+              <span data-kit="chip" data-severity="low">Low</span>
+              <span data-kit="chip" data-severity="info">Info</span>
+            </div>
+            <div class="sc-row">
+              <span data-kit="chip" data-plain>Plain</span>
+              <span data-kit="chip" data-outcome="succeeded">Succeeded</span>
+              <span data-kit="chip" data-outcome="running">Running</span>
+              <span data-kit="chip" data-outcome="pending">Pending</span>
+              <span data-kit="chip" data-outcome="budget_blocked">Budget blocked</span>
+              <span data-kit="chip" data-outcome="failed">Failed</span>
+            </div>
+          </div>
+        </section>
+
+        <section data-kit="panel">
+          <div data-panel-head><div data-kit="panel-label">Switches and selectors</div></div>
+          <div class="sc-col">
+            <div data-kit="tabs" role="tablist" id="demo-tabs">
+              <button type="button" role="tab" aria-pressed="true">Overview</button>
+              <button type="button" role="tab" aria-pressed="false">Telemetry</button>
+              <button type="button" role="tab" aria-pressed="false">History</button>
+            </div>
+            <div class="sc-row" style="gap: 16px;">
+              <div data-kit="segmented" role="radiogroup" id="demo-seg">
+                <button type="button" role="radio" aria-checked="true">24h</button>
+                <button type="button" role="radio" aria-checked="false">7d</button>
+                <button type="button" role="radio" aria-checked="false">30d</button>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-label="Live stream" data-kit="toggle" id="demo-toggle">
+                <span data-kit="toggle-thumb"></span>
+              </button>
+              <label data-kit="checkbox">
+                <span data-kit="checkbox-box" data-checked="true">✓</span>
+                Confirmed
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <section data-kit="panel">
+          <div data-panel-head><div data-kit="panel-label">Form fields</div></div>
+          <div class="sc-col">
+            <div data-kit="field">
+              <label data-kit="field-label" for="f-host">Target hostname</label>
+              <input id="f-host" data-kit="input" placeholder="edge-gw-01.internal" />
+              <span data-kit="field-hint">Recessed into --exo-well with a 1px strong hairline.</span>
+            </div>
+            <div data-kit="field">
+              <label data-kit="field-label" for="f-err">Retention window</label>
+              <input id="f-err" data-kit="input" value="-5" aria-invalid="true" />
+              <span data-kit="field-error">Retention must be between 1 and 365 days.</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="sc-grid sc-grid-4">
+        <div data-kit="metric-tile">
+          <span data-kit="metric-label">Events / sec</span>
+          <span data-kit="metric-figure" data-size="hero">14.2k</span>
+          <span data-kit="metric-sub">nominal baseline</span>
+        </div>
+        <div data-kit="metric-tile" data-tone="live">
+          <span data-kit="metric-label">Active runs</span>
+          <span data-kit="metric-figure">12</span>
+          <span data-kit="metric-sub">4 agents waiting</span>
+        </div>
+        <div data-kit="metric-tile" data-tone="warn">
+          <span data-kit="metric-label">Queued approvals</span>
+          <span data-kit="metric-figure">3</span>
+          <span data-kit="metric-sub">oldest 14m</span>
+        </div>
+        <div data-kit="metric-tile" data-tone="bad">
+          <span data-kit="metric-label">Critical open</span>
+          <span data-kit="metric-figure">1</span>
+          <span data-kit="metric-sub">assigned to soc-1</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="overlays" class="sc-section">
+      <div class="sc-section-head">
+        <h2>Feedback and overlays</h2>
+        <p>Dialogs rise 10px with dashed dividers; slide-overs enter from the right; toasts and tooltips are solid blocks.</p>
+      </div>
+      <div class="sc-row">
+        <button data-kit="button" data-variant="primary" id="open-default-dlg">Standard dialog</button>
+        <button data-kit="button" data-variant="danger" id="open-danger-dlg">Destructive dialog</button>
+        <button data-kit="button" data-variant="ghost" id="open-caution-dlg">Caution dialog</button>
+        <button data-kit="button" data-variant="ghost" id="open-slideover">Slide-over sheet</button>
+        <button data-kit="button" data-variant="ghost" id="open-toast-ok">Toast: Done</button>
+        <button data-kit="button" data-variant="ghost" id="open-toast-agent">Toast: Agent</button>
+        <button data-kit="button" data-variant="ghost" id="open-toast-fail">Toast: Failed</button>
+      </div>
+      <div class="sc-grid sc-grid-3">
+        <section data-kit="panel">
+          <div data-panel-head><div data-kit="panel-label">Empty and loading states</div></div>
+          <div class="sc-col">
+            <div data-kit="empty-state">
+              <div data-kit="empty-tile">■</div>
+              <div data-kit="empty-title">No matching records</div>
+              <p data-kit="empty-desc">Adjust the active filter or clear the search query.</p>
+            </div>
+            <div data-kit="loading">
+              <span data-kit="loading-pixels"><i></i><i></i><i></i></span>
+              <span>Synchronizing telemetry</span>
+            </div>
+          </div>
+        </section>
+
+        <section data-kit="panel">
+          <div data-panel-head><div data-kit="panel-label">Timeline</div></div>
+          <ol data-kit="timeline">
+            <li data-kit="timeline-item" style="--exo-timeline-ink: var(--signal-red-ink);">
+              <span data-kit="timeline-rail"><span data-timeline-dot></span><span data-timeline-stem></span></span>
+              <div>
+                <div data-kit="timeline-title">Alert escalated</div>
+                <div data-kit="timeline-meta">20:41:02 UTC · rule-419</div>
+                <div data-kit="timeline-body">Unusual credential read from service host.</div>
+              </div>
+            </li>
+            <li data-kit="timeline-item" style="--exo-timeline-ink: var(--signal-nominal);">
+              <span data-kit="timeline-rail"><span data-timeline-dot></span><span data-timeline-stem></span></span>
+              <div>
+                <div data-kit="timeline-title">Agent triage started</div>
+                <div data-kit="timeline-meta">20:41:09 UTC · run-8821</div>
+              </div>
+            </li>
+            <li data-kit="timeline-item" style="--exo-timeline-ink: var(--exo-lime);">
+              <span data-kit="timeline-rail"><span data-timeline-dot></span><span data-timeline-stem></span></span>
+              <div>
+                <div data-kit="timeline-title">Evidence bundle attached</div>
+                <div data-kit="timeline-meta">20:42:18 UTC · 4 artifacts</div>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section data-kit="panel">
+          <div data-panel-head><div data-kit="panel-label">Menu surface and tooltip</div></div>
+          <div class="sc-col">
+            <div data-kit="tooltip" style="align-self: flex-start;">10.24.8.14 · 412 packets/s</div>
+            <div class="exo-menu-surface" style="padding: 6px 0;">
+              <div data-kit="menu-group">Quick actions</div>
+              <button type="button" data-kit="select-option" data-active>Assign to me <span>↵</span></button>
+              <button type="button" data-kit="select-option">Open in reader</button>
+              <button type="button" data-kit="select-option" aria-selected="true">Export JSON <span>✓</span></button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="patterns" class="sc-section">
+      <div class="sc-section-head">
+        <h2>Module, queue, and split patterns</h2>
+        <p>Reusable page structures from <code>css/patterns.css</code>.</p>
+      </div>
+      <div class="exo-livebar">
+        <button type="button" class="exo-livebar-switch" aria-pressed="true">Live</button>
+        <span class="exo-livebar-new">2 new alerts since 20:40</span>
+        <span class="exo-livebar-sets">
+          <button type="button" class="exo-hidden-toggle" aria-pressed="false">14 closed hidden</button>
+        </span>
+      </div>
+      <div class="exo-bulk">
+        <b class="exo-bulk-count">2 selected</b>
+        <span class="exo-bulk-end">
+          <button type="button" class="exo-link-button" style="border-color: var(--exo-lime-ink); color: var(--exo-lime-ink);">Assign</button>
+          <button type="button" class="exo-link-button" style="border-color: var(--exo-lime-ink); color: var(--exo-lime-ink);">Clear</button>
+        </span>
+      </div>
+      <div class="exo-split">
+        <ul class="exo-cards">
+          <li class="exo-queue-item" data-severity="critical">
+            <button type="button" class="exo-queue-card" aria-pressed="true" data-fresh="true">
+              <span class="exo-queue-sev">CRIT</span>
+              <span class="exo-queue-age">4m</span>
+              <span class="exo-card-text">
+                <span class="exo-card-title"><span class="exo-queue-new">New</span>Kerberoasting burst on DC-02</span>
+                <span class="exo-card-meta">identity · rule-419 · 14 tickets</span>
+              </span>
+            </button>
+          </li>
+          <li class="exo-queue-item" data-severity="high">
+            <button type="button" class="exo-queue-card" aria-pressed="false">
+              <span class="exo-queue-sev">HIGH</span>
+              <span class="exo-queue-age">19m</span>
+              <span class="exo-card-text">
+                <span class="exo-card-title">Unexpected egress proxy bypass</span>
+                <span class="exo-card-meta">network · rule-108 · gravitywell</span>
+              </span>
+            </button>
+          </li>
+          <li class="exo-queue-item" data-severity="medium">
+            <button type="button" class="exo-queue-card" aria-pressed="false">
+              <span class="exo-queue-sev">MED</span>
+              <span class="exo-queue-age">1h</span>
+              <span class="exo-card-text">
+                <span class="exo-card-title">Certificate renewal approaching threshold</span>
+                <span class="exo-card-meta">pki · corona · 11d remaining</span>
+              </span>
+            </button>
+          </li>
+        </ul>
+        <section class="exo-detail">
+          <div class="exo-detail-tags">
+            <span data-kit="chip" data-severity="critical">Critical</span>
+            <span class="exo-tag" data-tone="live">In triage</span>
+            <span class="exo-tag-mono">ALT-9402</span>
+            <span class="exo-detail-time">20:41:02 UTC</span>
+          </div>
+          <h3 class="exo-detail-title">Kerberoasting burst on DC-02</h3>
+          <dl class="exo-facts">
+            <div><dt>Host</dt><dd>dc-02.corp.internal</dd></div>
+            <div><dt>Principal</dt><dd>svc_inventory$</dd></div>
+            <div><dt>Tickets requested</dt><dd>14 in 18s</dd></div>
+            <div><dt>Assigned agent</dt><dd>triage-identity-01</dd></div>
+          </dl>
+          <div class="exo-detail-actions">
+            <button data-kit="button" data-variant="accent" data-size="sm">Open record</button>
+            <button data-kit="button" data-variant="ghost" data-size="sm">Assign owner</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="viz" class="sc-section">
+      <div class="sc-section-head">
+        <h2>Visualisations</h2>
+        <p>Specimens styled via <code>data-viz</code> and <code>data-viz-role</code> using the active series palette.</p>
+      </div>
+      <div class="sc-grid sc-grid-3">
+        <section data-kit="panel" data-viz="bar-chart">
+          <div data-viz-role="title">Alerts by source</div>
+          <div data-viz-role="subtitle">Last 24 hours</div>
+          <svg viewBox="0 0 280 120" width="100%" height="120" style="margin-top: 8px;">
+            <line data-viz-role="grid" x1="28" y1="20" x2="270" y2="20" />
+            <line data-viz-role="grid" x1="28" y1="60" x2="270" y2="60" />
+            <line data-viz-role="axis" x1="28" y1="100" x2="270" y2="100" />
+            <rect data-viz-role="bar" x="44" y="28" width="28" height="72" fill="var(--viz-1)" />
+            <rect data-viz-role="bar" x="92" y="46" width="28" height="54" fill="var(--viz-2)" />
+            <rect data-viz-role="bar" x="140" y="64" width="28" height="36" fill="var(--viz-3)" />
+            <rect data-viz-role="bar" x="188" y="38" width="28" height="62" fill="var(--viz-4)" />
+            <rect data-viz-role="bar" x="236" y="74" width="28" height="26" fill="var(--viz-5)" />
+            <text data-viz-role="tick" x="4" y="24">100</text>
+            <text data-viz-role="tick" x="10" y="64">50</text>
+            <text data-viz-role="tick" x="16" y="104">0</text>
+          </svg>
+        </section>
+
+        <section data-kit="panel" data-viz="sparkline">
+          <div data-viz-role="title">Ingest throughput</div>
+          <div data-viz-role="subtitle">Peak 14.8k EPS</div>
+          <svg viewBox="0 0 280 120" width="100%" height="120" style="margin-top: 8px;">
+            <line data-viz-role="grid" x1="0" y1="40" x2="280" y2="40" />
+            <line data-viz-role="grid" x1="0" y1="80" x2="280" y2="80" />
+            <polygon data-viz-role="area" points="0,110 0,84 40,72 80,78 120,48 160,54 200,32 240,42 280,26 280,110" fill="var(--viz-1)" />
+            <polyline data-viz-role="line" points="0,84 40,72 80,78 120,48 160,54 200,32 240,42 280,26" fill="none" stroke="var(--viz-1)" stroke-width="2" />
+          </svg>
+        </section>
+
+        <section data-kit="panel" data-viz="matrix-heatmap">
+          <div data-viz-role="title">Sequential ramp</div>
+          <div data-viz-role="subtitle">Four steps (--seq-1 to --seq-4)</div>
+          <svg viewBox="0 0 280 120" width="100%" height="120" style="margin-top: 8px;" id="demo-heatmap"></svg>
+        </section>
+      </div>
+    </section>
+
+    <section id="icons" class="sc-section">
+      <div class="sc-section-head">
+        <h2>Pixel icons and domain glyphs</h2>
+        <p id="icon-count">Loading glyphs from <code>src/icons/</code>...</p>
+      </div>
+      <div class="sc-row">
+        <input id="icon-filter" data-kit="input" placeholder="Filter icons by name (e.g. Shield, Alert, Globe)..." style="max-width: 360px;" />
+      </div>
+      <div id="domain-glyph-grid" class="sc-icon-grid"></div>
+      <div id="pixel-icon-grid" class="sc-icon-grid"></div>
+    </section>
+
+    <section id="paper" class="sc-section">
+      <div class="sc-section-head">
+        <h2>Document paper surface</h2>
+        <p>Scoped under <code>.doc-paper</code>. Fixed light paper tokens for print and export parity.</p>
+      </div>
+      <div class="doc-paper" style="padding: 28px 32px; border: 1px solid var(--doc-paper-edge); color: var(--doc-ink);">
+        <div style="font: 500 11px/1.3 var(--doc-font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--doc-ink-quiet);">
+          Intelligence Note · Paper Proof
+        </div>
+        <h3 style="margin-top: 6px; font: 600 22px/1.25 var(--doc-font-sans); color: var(--doc-ink);">
+          Quarterly Telemetry Assessment
+        </h3>
+        <p style="margin-top: 10px; max-width: 68ch; font-size: 14px; line-height: 1.6; color: var(--doc-ink-2);">
+          The paper palette remains invariant when toggling the application between dark and light themes so
+          exported PDF and DOCX artifacts match the author preview exactly.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="exo-foot">
+    <span>Heliosphere Security Exosphere Design System</span>
+    <span>GPL-3.0-only · v1.0.0</span>
+  </footer>
+
+  <div id="overlay-root"></div>
+  <div class="sc-toast-rack" id="toast-rack" aria-live="polite"></div>
+
+  <script src="./showcase.js"></script>
+</body>
+</html>

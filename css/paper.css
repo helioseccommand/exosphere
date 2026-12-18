@@ -1,0 +1,25 @@
+/* Scoped print/export document paper palette.
+ * Never invert for dark mode; every selector must remain under .doc-paper. */
+
+.doc-paper {
+  --doc-paper: #FFFDF9;
+  --doc-paper-sunk: #F4F2ED;
+  --doc-paper-edge: #DCD8D0;
+  --doc-ink: #1E2530;
+  --doc-ink-2: #5A626B;
+  --doc-ink-quiet: #8A9199;
+  --doc-accent: #2F6E8F;
+  --doc-sev-critical: #B3231C;
+  --doc-sev-high: #8A5D06;
+  --doc-wash-row: rgba(30, 37, 48, 0.035);
+  --doc-wash-block: rgba(30, 37, 48, 0.055);
+  --doc-font-sans: "IBM Plex Sans", "DejaVu Sans", sans-serif;
+  --doc-font-serif: "IBM Plex Serif", "DejaVu Serif", Georgia, serif;
+  --doc-font-mono: "IBM Plex Mono", "DejaVu Sans Mono", monospace;
+  --measure-body: 100%;
+
+  color-scheme: light;
+  background: var(--doc-paper);
+  color: var(--doc-ink);
+  font-family: var(--doc-font-serif);
+}

@@ -1,0 +1,9 @@
+title = "exosphere-design-system gitleaks config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "no-internal-domain-leak"
+description = "Prevent internal testing hostnames from leaking into tracked public repo files"
+regex = '''(?i)command\.heliospheresecurity\.com'''

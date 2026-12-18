@@ -1,0 +1,89 @@
+/* Animated pixel emblem and signed-out authentication status hooks. */
+
+.exo-emblem {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.exo-emblem-icon {
+  transform: translate(20px, 28px) scale(0.5625);
+  animation: exo-emblem-dock 0.8s cubic-bezier(0.45, 0, 0.15, 1) 2.2s both;
+}
+.exo-emblem-griddot { fill: var(--ink-disabled); }
+.exo-emblem-gridfill { opacity: 0.35; animation: exo-emblem-fade 0.6s ease-out both; }
+.exo-emblem-brackets { stroke: var(--ink-primary); animation: exo-emblem-fade 0.5s ease-out 0.15s both; }
+.exo-emblem-rays { fill: var(--ink-quiet); --exo-cell-start: 0.1s; --exo-cell-step: 6ms; }
+.exo-emblem-arc-inner { fill: var(--exo-emblem-sky); --exo-cell-start: 0.25s; --exo-cell-step: 16ms; }
+.exo-emblem-arc-mid { fill: var(--ink-primary); --exo-cell-start: 0.4s; --exo-cell-step: 12ms; }
+.exo-emblem-arc-outer { fill: var(--exo-emblem-accent); --exo-cell-start: 0.6s; --exo-cell-step: 10ms; }
+.exo-emblem-core { fill: var(--exo-emblem-accent); --exo-cell-start: 0.55s; --exo-cell-step: 20ms; }
+.exo-emblem-wind { fill: var(--ink-primary); --exo-cell-start: 1s; --exo-cell-step: 90ms; }
+.exo-emblem-icon [data-cell] {
+  animation: exo-emblem-fade 0.01s linear calc(var(--exo-cell-start, 0s) + var(--exo-cell-i, 0) * var(--exo-cell-step, 0ms)) both;
+}
+.exo-emblem-wind-column {
+  opacity: 0.78;
+  animation: exo-emblem-wind 7s ease-in-out calc(2.4s + var(--exo-cell-i, 0) * 0.35s) infinite;
+}
+.exo-emblem-beacon {
+  fill: var(--exo-emblem-accent);
+  animation:
+    exo-emblem-fade 0.01s linear 1.4s both,
+    exo-emblem-blink 5.6s steps(1) 2.4s infinite;
+}
+.exo-emblem-wordmark { animation: exo-emblem-fade 0.7s ease-out 2.6s both; }
+.exo-emblem-word { fill: var(--ink-primary); }
+.exo-emblem-tagmark { fill: var(--exo-emblem-accent); }
+.exo-emblem-tag { fill: var(--ink-quiet); }
+
+@keyframes exo-emblem-fade { from { opacity: 0; } }
+@keyframes exo-emblem-dock { from { transform: translate(248px, 8px) scale(0.72); } }
+@keyframes exo-emblem-wind {
+  0%, 24%, 100% { opacity: 0.78; }
+  9% { opacity: 1; }
+}
+@keyframes exo-emblem-blink {
+  0% { opacity: 1; }
+  62% { opacity: 0.35; }
+  80% { opacity: 1; }
+}
+
+/* Signed-out status hooks */
+[data-login-prompt] {
+  text-align: left;
+  font: 400 calc(14px * var(--text-scale, 1))/1.45 var(--font-grotesk);
+  color: var(--ink-secondary);
+}
+[data-login-status] {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  background: var(--exo-well);
+  font: 600 calc(14px * var(--text-scale, 1))/1.2 var(--font-grotesk);
+}
+[data-login-status]::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  flex: none;
+  background: var(--exo-emblem-accent);
+}
+[data-login-notice] {
+  padding: 8px 10px;
+  background: var(--exo-tone-amber);
+  color: var(--exo-tone-amber-ink);
+  font: 400 calc(13px * var(--text-scale, 1))/1.45 var(--font-grotesk);
+}
+[data-login-denial] {
+  padding: 8px 10px;
+  background: var(--exo-tone-red);
+  color: var(--exo-tone-red-ink);
+}
+[data-login-denial] > p:first-child {
+  font: 600 calc(13px * var(--text-scale, 1))/1.45 var(--font-grotesk);
+}
+:is([data-login-hint], [data-login-step]) {
+  font: 400 calc(12px * var(--text-scale, 1))/1.5 var(--font-grotesk);
+}
+[data-login-step] { font-weight: 600; font-size: calc(13px * var(--text-scale, 1)); }

@@ -1,0 +1,67 @@
+{
+  "name": "@heliosphere/exosphere",
+  "version": "1.0.0",
+  "description": "Canonical Exosphere UI design system for Heliosphere Security platforms.",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "assets",
+    "css",
+    "fonts",
+    "scripts",
+    "showcase",
+    "spec",
+    "src",
+    "templates",
+    "tokens",
+    "LICENSE",
+    "TRADEMARKS.md",
+    "THIRD_PARTY_NOTICES.md",
+    "README.md"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./core": "./src/core/index.ts",
+    "./core/*": "./src/core/*.ts",
+    "./icons": "./src/icons/index.ts",
+    "./react": "./src/react/index.ts",
+    "./css": "./css/exosphere.css",
+    "./css/*": "./css/*.css",
+    "./tokens": "./tokens/tokens.css",
+    "./tokens.json": "./tokens/tokens.json",
+    "./fonts": "./fonts/fonts.css",
+    "./fonts/*": "./fonts/*",
+    "./assets/*": "./assets/*"
+  },
+  "peerDependencies": {
+    "react": ">=19.0.0",
+    "react-dom": ">=19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "^5.9.0"
+  },
+  "scripts": {
+    "tokens:build": "node scripts/gen-tokens-css.mjs",
+    "tokens:check": "node scripts/gen-tokens-css.mjs --check",
+    "check": "node scripts/check-conformance.mjs",
+    "typecheck": "tsc --noEmit",
+    "serve": "python3 -m http.server 8080",
+    "verify": "./check.sh"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

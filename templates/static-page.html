@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Exosphere Starter</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon-exosphere.svg" />
+  <script>
+    (function () {
+      var d = document.documentElement, t = "dark";
+      try { if (localStorage.getItem("exosphere.theme") === "light") t = "light"; } catch (e) {}
+      d.classList.toggle("dark", t === "dark");
+      d.dataset.theme = t;
+      d.style.colorScheme = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="../fonts/fonts.css" />
+  <link rel="stylesheet" href="../tokens/tokens.css" />
+  <link rel="stylesheet" href="../css/exosphere.css" />
+</head>
+<body>
+  <header class="exo-top">
+    <div class="exo-wrap">
+      <div class="exo-brand-row">
+        <a href="#" class="exo-brand">
+          <img src="../assets/icons/favicon-exosphere.svg" alt="" width="28" height="28" />
+          <span class="exo-wordmark-tag">Heliosphere Security</span>
+          <span class="exo-version">v1.0.0</span>
+        </a>
+        <div class="exo-actions">
+          <button type="button" data-bar-action="theme" id="toggle-theme">Switch theme</button>
+        </div>
+      </div>
+      <nav class="exo-menu-row" aria-label="Primary">
+        <a href="#" class="exo-menu-item" aria-current="true">Overview</a>
+        <a href="#" class="exo-menu-item">Documentation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="exo-wrap" data-app-stage style="padding-top: 24px;">
+    <header data-kit="page-header">
+      <div data-kit="page-header-row">
+        <div>
+          <div data-kit="page-header-title">
+            <h1>Exosphere starter</h1>
+            <span data-kit="chip">Template</span>
+          </div>
+          <p data-kit="page-header-desc">
+            Zero-bundler starter wired to the canonical self-hosted fonts, design tokens, and modular CSS layers.
+          </p>
+        </div>
+        <div data-kit="page-header-actions">
+          <button type="button" data-kit="button" data-variant="ghost">Secondary</button>
+          <button type="button" data-kit="button" data-variant="accent">Primary action</button>
+        </div>
+      </div>
+    </header>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px;">
+      <section data-kit="panel">
+        <div data-panel-head>
+          <div>
+            <div data-kit="panel-label">Tonal-step panel</div>
+            <div data-panel-subtitle>Borderless on the ground; depth reads by value.</div>
+          </div>
+        </div>
+        <p style="color: var(--ink-secondary);">Replace this block with application content.</p>
+      </section>
+      <section data-kit="panel" data-tone="sky">
+        <div data-panel-head>
+          <div>
+            <div data-kit="panel-label">Subject-toned panel</div>
+            <div data-panel-subtitle>Descendants re-ink automatically for contrast.</div>
+          </div>
+        </div>
+        <button type="button" data-kit="button" data-variant="primary" data-size="sm">Inspect</button>
+      </section>
+    </div>
+  </main>
+
+  <footer class="exo-foot">
+    <span>Heliosphere Security Exosphere</span>
+    <span>v1.0.0</span>
+  </footer>
+
+  <script>
+    document.getElementById("toggle-theme").addEventListener("click", function () {
+      var d = document.documentElement;
+      var next = d.dataset.theme === "light" ? "dark" : "light";
+      d.dataset.theme = next;
+      d.classList.toggle("dark", next === "dark");
+      d.style.colorScheme = next;
+      try { next === "dark" ? localStorage.removeItem("exosphere.theme") : localStorage.setItem("exosphere.theme", next); } catch (e) {}
+    });
+  </script>
+</body>
+</html>
